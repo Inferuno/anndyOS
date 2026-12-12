@@ -15,7 +15,7 @@ pub enum Command {
     SetPin(u8, pin::State),
     /// Directs the Pico to read the chip's temperature
     ReadTemp,
-    /// Directs the Pico to set the theme to a [`Theme`]
+    /// Directs the Pico to set the theme to a [`theme`]
     SetTheme(theme::Theme),
     /// Directs the Pico to show a list of commands or information about a specific command
     ShowHelp(Option<help::Topic>),
