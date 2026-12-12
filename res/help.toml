@@ -1,0 +1,179 @@
+# Information for each and every help command, their flags, and the general help.
+# Currently this is all planned information
+
+generic = """
+Available commands:
+    help      Shows commands or command details
+    pin       Sets a GPIO pin HIGH or LOW
+    theme     Changes the banner and terminal theme
+    temp      Displays the chip's temperature
+    banner    Toggles the banner
+    credits   Shows project credits
+
+Use `help <command>` or `<command> --help` for
+more information on a specific command.
+Use `help --flags` to list all available flags.
+"""
+
+[help]
+    help = """
+Usage:
+    help [<command>] [flags]
+
+Shows all commands, or details on one command.
+
+Args:
+    <command> - A command you want information on
+    [flags] - Options to modify the output
+
+Examples:
+    help
+    help PIN
+    help --flags
+"""
+
+    flags = """
+Available flags:
+    -h, --help        Shows help for this command
+    -f, --flags       Lists all available flags
+"""
+
+
+[pin]
+    help = """
+Usage:
+    pin GP<pin> <state> [flags]
+
+Sets the output state of a specific GPIO pin.
+
+Args:
+    <pin> - The GPIO pin number to control
+    <state> - The desired pin state: HIGH | LOW
+    [flags] - Options to modify the output
+
+Examples:
+    pin GP14 HIGH
+    pin GP2 LOW
+    pin --help
+"""
+
+    flags = """
+Available flags:
+    -h, --help        Shows help for this command
+    -f, --flags       Lists all available flags
+"""
+
+[theme]
+    help = """
+Usage:
+    theme <theme> [flags]
+
+Changes the theme of the banner and terminal.
+
+Args:
+    <theme> - The theme to switch to
+    [flags] - Options to modify the output
+
+Examples:
+    theme DYNAMIC
+    theme -o
+"""
+
+    flags = """
+Available flags:
+    -h, --help        Shows help for this command
+    -o, --options     Lists the theme options
+    -f, --flags       Lists all available flags
+"""
+
+    options.banner_on = """
+Available theme options:
+    NIGHT     The default. The dead of night, with
+              near-black colors and subtle blue
+              undertones.
+    DAWN      The first light before sunrise, with
+              soft gray tones.
+    SUNRISE   The sun rising over the horizon, with
+              warm colors against deep blues.
+    DAY       Full daylight, with bright skies and
+              rich, vibrant colors.
+    SUNSET    The sun going down, with rich reds
+              and deep orange tones.
+    DUSK      The blue hour after sunset, with deep
+              blue tones.
+    DYNAMIC   Tracks time, weather, and moon phase.
+"""
+
+    options.banner_off = """
+Available theme options:
+    DARK      Basic dark mode.
+    LIGHT     Basic light mode.
+"""
+
+[temp]
+    help = """
+Usage:
+    temp [flags]
+
+Reads the temperature of the chip.
+
+Args:
+    [flags] - Options to modify the output
+
+Examples:
+    temp
+    temp --help
+"""
+
+    flags = """
+Available flags:
+    -h, --help        Shows help for this command
+    -f, --flags       Lists all available flags
+"""
+
+[credits]
+    help = """
+Usage:
+    credits [flags]
+
+Shows the credits of this OS.
+
+Args:
+    [flags] - Options to modify the output
+
+Examples:
+    credits
+    credits -s
+"""
+
+    flags = """
+Available flags:
+    -h, --help        Shows help for this command
+    -f, --flags       Lists all available flags
+    -s, --screenshot  Shows a screenshot-ready page
+"""
+
+    screenshot = "WRITE CREDITS"
+
+
+[banner]
+    help = """
+Usage:
+    banner [flags]
+
+Toggles the banner and asks which theme to use.
+
+Args:
+    [flags] - Options to modify the output
+
+Examples:
+    banner
+    banner --skip
+"""
+
+    flags = """
+Available flags:
+    -h, --help        Shows help for this command
+    -f, --flags       Lists all available flags
+    -s, --skip        Skips to your last used theme
+"""
