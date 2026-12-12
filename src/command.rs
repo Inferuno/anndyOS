@@ -1,5 +1,8 @@
 //! The directions the core gives the Pico, and the [`function`](Command::parse) that turns an input into a direction.
-use crate::command::theme::Theme;
+use crate::{
+    command::theme::Theme,
+    error::Error::{MissingArgument, UnknownCommand},
+};
 
 pub mod pin;
 pub mod temp;
@@ -19,6 +22,14 @@ pub enum Command {
 impl Command {
     /// Parses an input into the form of a [`Command`]
     pub fn parse(input: &str) -> Result<Command, crate::error::Error> {
-        todo!()
+        let mut words = input.split_whitespace();
+
+        match words.next() {
+            Some("pin") => pin::parse(words),
+            Some("theme") => theme::parse(words),
+            Some("temp") => temp::parse(words),
+            Some(_) => Err(UnknownCommand),
+            None => Err(MissingArgument),
+        }
     }
 }

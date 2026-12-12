@@ -114,7 +114,7 @@ fn unknown_command() {
 
 #[test]
 fn missing_arguments() {
-    assert_eq!(Command::parse("pin HIGH"), Err(MissingArgument));
+    assert_eq!(Command::parse("pin GP13"), Err(MissingArgument));
     assert_eq!(Command::parse("theme"), Err(MissingArgument));
 }
 

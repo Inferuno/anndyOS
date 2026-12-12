@@ -1,5 +1,8 @@
 //! A command to give directions to the Pico to set the GP Pin to either HIGH or LOW
 
+use crate::{command::Command, error::Error};
+use core::str::SplitWhitespace;
+
 // GP23: power
 // GP24: data transfer
 // GP25: chip select
@@ -24,4 +27,36 @@ pub enum PinError {
     InvalidPin,
     /// An unknown state, like "medium"
     UnknownState,
+}
+
+// pin GP<pin> <state>
+pub(super) fn parse(mut words: SplitWhitespace<'_>) -> Result<Command, Error> {
+    let Some(word) = words.next() else {
+        return Err(Error::MissingArgument);
+    };
+
+    let Some(pin) = word.strip_prefix("GP") else {
+        return Err(Error::Pin(PinError::InvalidPin));
+    };
+
+    let Ok(pin_num) = pin.parse::<u8>() else {
+        return Err(Error::Pin(PinError::InvalidPin));
+    };
+
+    if !VALID_PINS.contains(&pin_num) {
+        return Err(Error::Pin(PinError::InvalidPin));
+    }
+
+    let state = match words.next() {
+        Some("HIGH") => State::High,
+        Some("LOW") => State::Low,
+        Some(_) => return Err(Error::Pin(PinError::UnknownState)),
+        None => return Err(Error::MissingArgument),
+    };
+
+    if words.next() != None {
+        return Err(Error::TooManyArguments);
+    };
+
+    Ok(Command::SetPin(pin_num, state))
 }

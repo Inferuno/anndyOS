@@ -1,5 +1,8 @@
 //! A command to give directions to the Pico to change the theme
 
+use crate::{command::Command, error::Error};
+use core::str::SplitWhitespace;
+
 /// The theme options for when the banner is shown
 #[derive(Debug, PartialEq)]
 pub enum Theme {
@@ -34,4 +37,25 @@ pub enum PlainTheme {
 pub enum ThemeError {
     /// A bad theme, like "PURPLE"
     InvalidTheme,
+}
+
+// theme <theme>
+pub(super) fn parse(mut words: SplitWhitespace<'_>) -> Result<Command, Error> {
+    let theme = match words.next() {
+        Some("NIGHT") => Theme::Night,
+        Some("DAWN") => Theme::Dawn,
+        Some("SUNRISE") => Theme::Sunrise,
+        Some("DAY") => Theme::Day,
+        Some("SUNSET") => Theme::Sunset,
+        Some("DUSK") => Theme::Dusk,
+        Some("DYNAMIC") => Theme::Dynamic,
+        Some(_) => return Err(Error::Theme(ThemeError::InvalidTheme)),
+        None => return Err(Error::MissingArgument),
+    };
+
+    if words.next() != None {
+        return Err(Error::TooManyArguments);
+    }
+
+    Ok(Command::SetTheme(theme))
 }
