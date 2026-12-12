@@ -1,0 +1,3 @@
+Why is there an assets folder with no assets you may be wondering?
+
+Because they are still being made. They'll be added when I need to use then.

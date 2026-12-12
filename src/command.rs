@@ -1,6 +1,7 @@
 //! The directions the core gives the Pico, and the [`function`](Command::parse) that turns an input into a direction.
 use crate::error::Error::{MissingArgument, UnknownCommand};
 
+pub mod credits;
 pub mod help;
 pub mod pin;
 pub mod temp;
@@ -17,6 +18,8 @@ pub enum Command {
     SetTheme(theme::Theme),
     /// Directs the Pico to show a list of commands or information about a specific command
     ShowHelp(Option<help::Topic>),
+    /// directs the Pico to show the project credits
+    ShowCredits,
 }
 
 impl Command {
@@ -29,6 +32,7 @@ impl Command {
             Some("theme") => theme::parse(words),
             Some("temp") => temp::parse(words),
             Some("help") => help::parse(words),
+            Some("credits") => credits::parse(words),
             Some(_) => Err(UnknownCommand),
             None => Err(MissingArgument),
         }

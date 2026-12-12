@@ -137,6 +137,13 @@ fn topic_is_case_sensitive() {
     );
 }
 
+// --------- credits --------- //
+
+#[test]
+fn parse_credit() {
+    assert_eq!(Command::parse("credits"), Ok(Command::ShowCredits));
+}
+
 // --------- generic errors --------- //
 
 #[test]
@@ -156,4 +163,5 @@ fn too_many_arguments() {
     assert_eq!(Command::parse("pin GP3 HIGH NOW"), Err(TooManyArguments));
     assert_eq!(Command::parse("theme NIGHT DARK"), Err(TooManyArguments));
     assert_eq!(Command::parse("help PIN HELP"), Err(TooManyArguments));
+    assert_eq!(Command::parse("credits ON"), Err(TooManyArguments));
 }
