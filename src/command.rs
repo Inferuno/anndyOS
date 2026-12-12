@@ -1,23 +1,23 @@
+//! The directions the core gives the Pico, and the [`function`](Command::parse) that turns an input into a direction.
 use crate::command::theme::Theme;
 
 pub mod pin;
 pub mod temp;
 pub mod theme;
 
+/// The directions that each command gives to the Pico
 #[derive(Debug, PartialEq)]
 pub enum Command {
-    SetPin(u8, State),
+    /// Directs the Pico to set a valid pin to a [`state`](pin::State)
+    SetPin(u8, pin::State),
+    /// Directs the Pico to read the chip's temperature
     ReadTemp,
+    /// Directs the Pico to set the theme to a [`Theme`]
     SetTheme(Theme),
 }
 
-#[derive(Debug, PartialEq)]
-pub enum State {
-    On,
-    Off,
-}
-
 impl Command {
+    /// Parses an input into the form of a [`Command`]
     pub fn parse(input: &str) -> Result<Command, crate::error::Error> {
         todo!()
     }
