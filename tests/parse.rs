@@ -1,0 +1,126 @@
+//! Integration tests for `Command::parse()`
+
+use anndyos::command::Command;
+use anndyos::command::pin::PinError;
+use anndyos::command::pin::State;
+use anndyos::command::theme::Theme::{Dawn, Day, Dusk, Dynamic, Night, Sunrise, Sunset};
+use anndyos::command::theme::ThemeError;
+use anndyos::error::Error;
+use anndyos::error::Error::MissingArgument;
+use anndyos::error::Error::TooManyArguments;
+use anndyos::error::Error::UnknownCommand;
+
+// --------- pin ---------- //
+
+#[test]
+fn parse_pin_high() {
+    assert_eq!(
+        Command::parse("pin GP13 HIGH"),
+        Ok(Command::SetPin(13, State::High))
+    );
+}
+
+#[test]
+fn parse_pin_low() {
+    assert_eq!(
+        Command::parse("pin GP13 LOW"),
+        Ok(Command::SetPin(13, State::Low))
+    );
+}
+
+#[test]
+fn out_of_bounds() {
+    assert_eq!(
+        Command::parse("pin GP50 HIGH"),
+        Err(Error::Pin(PinError::InvalidPin))
+    );
+}
+
+#[test]
+fn invalid_pin_happens_instead_of_integer_overflow() {
+    assert_eq!(
+        Command::parse("pin GP5000 HIGH"),
+        Err(Error::Pin(PinError::InvalidPin))
+    );
+}
+
+#[test]
+fn decimals_are_an_error() {
+    assert_eq!(
+        Command::parse("pin GP0.1 HIGH"),
+        Err(Error::Pin(PinError::InvalidPin))
+    );
+}
+
+#[test]
+fn medium_is_an_unknown_state() {
+    assert_eq!(
+        Command::parse("pin GP10 MEDIUM"),
+        Err(Error::Pin(PinError::UnknownState))
+    );
+}
+
+#[test]
+fn missing_gp() {
+    assert_eq!(
+        Command::parse("pin 10 HIGH"),
+        Err(Error::Pin(PinError::InvalidPin))
+    );
+}
+
+// --------- temp --------- //
+
+#[test]
+fn parse_temp() {
+    assert_eq!(Command::parse("temp"), Ok(Command::ReadTemp));
+}
+
+// --------- theme --------- //
+
+#[test]
+fn theme_directs_correctly() {
+    assert_eq!(Command::parse("theme NIGHT"), Ok(Command::SetTheme(Night)));
+    assert_eq!(Command::parse("theme DAWN"), Ok(Command::SetTheme(Dawn)));
+    assert_eq!(
+        Command::parse("theme SUNRISE"),
+        Ok(Command::SetTheme(Sunrise))
+    );
+    assert_eq!(Command::parse("theme DAY"), Ok(Command::SetTheme(Day)));
+    assert_eq!(
+        Command::parse("theme SUNSET"),
+        Ok(Command::SetTheme(Sunset))
+    );
+    assert_eq!(Command::parse("theme DUSK"), Ok(Command::SetTheme(Dusk)));
+    assert_eq!(
+        Command::parse("theme DYNAMIC"),
+        Ok(Command::SetTheme(Dynamic))
+    );
+}
+
+#[test]
+fn bad_theme() {
+    assert_eq!(
+        Command::parse("theme PURPLE"),
+        Err(Error::Theme(ThemeError::InvalidTheme))
+    );
+}
+
+// --------- generic errors --------- //
+
+#[test]
+fn unknown_command() {
+    assert_eq!(Command::parse("unknown_command"), Err(UnknownCommand));
+}
+
+#[test]
+fn missing_arguments() {
+    assert_eq!(Command::parse("pin HIGH"), Err(MissingArgument));
+    assert_eq!(Command::parse("theme"), Err(MissingArgument));
+}
+
+#[test]
+fn too_many_arguments() {
+    assert_eq!(Command::parse("temp ON"), Err(TooManyArguments));
+    assert_eq!(Command::parse("pin GP3 HIGH NOW"), Err(TooManyArguments));
+    assert_eq!(Command::parse("theme NIGHT DARK"), Err(TooManyArguments));
+}

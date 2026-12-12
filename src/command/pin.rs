@@ -22,4 +22,6 @@ pub enum State {
 pub enum PinError {
     /// Pins like: 4.0, -2, abc, 24, 50
     InvalidPin,
+    /// An unknown state, like "medium"
+    UnknownState,
 }

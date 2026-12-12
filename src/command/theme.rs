@@ -31,4 +31,7 @@ pub enum PlainTheme {
 
 /// The specific errors that the `theme` command can have
 #[derive(PartialEq, Debug)]
-pub enum ThemeError {}
+pub enum ThemeError {
+    /// A bad theme, like "PURPLE"
+    InvalidTheme,
+}
