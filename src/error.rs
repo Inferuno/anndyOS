@@ -11,6 +11,8 @@ pub enum Error {
     Pin(crate::command::pin::PinError),
     /// error messages from the command `theme`
     Theme(crate::command::theme::ThemeError),
+    /// error messages from the command `help`
+    Help(crate::command::help::HelpError),
 
     // generic errors
     /// command not from the list of [`Commands`(Command::Command)

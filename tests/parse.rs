@@ -1,6 +1,7 @@
 //! Integration tests for `Command::parse()`
 
 use anndyos::command::Command;
+use anndyos::command::help;
 use anndyos::command::pin::PinError;
 use anndyos::command::pin::State;
 use anndyos::command::theme::Theme::{Dawn, Day, Dusk, Dynamic, Night, Sunrise, Sunset};
@@ -105,6 +106,37 @@ fn bad_theme() {
     );
 }
 
+// --------- help --------- //
+
+#[test]
+fn help_with_no_topic_is_general() {
+    assert_eq!(Command::parse("help"), Ok(Command::ShowHelp(None)));
+}
+
+#[test]
+fn help_with_a_topic_is_specific() {
+    assert_eq!(
+        Command::parse("help HELP"),
+        Ok(Command::ShowHelp(Some(help::Topic::Help)))
+    );
+}
+
+#[test]
+fn an_unknown_topic_is_an_error() {
+    assert_eq!(
+        Command::parse("help BANANA"),
+        Err(Error::Help(help::HelpError::InvalidCommand))
+    );
+}
+
+#[test]
+fn topic_is_case_sensitive() {
+    assert_eq!(
+        Command::parse("help help"),
+        Err(Error::Help(help::HelpError::InvalidCommand))
+    );
+}
+
 // --------- generic errors --------- //
 
 #[test]
@@ -123,4 +155,5 @@ fn too_many_arguments() {
     assert_eq!(Command::parse("temp ON"), Err(TooManyArguments));
     assert_eq!(Command::parse("pin GP3 HIGH NOW"), Err(TooManyArguments));
     assert_eq!(Command::parse("theme NIGHT DARK"), Err(TooManyArguments));
+    assert_eq!(Command::parse("help PIN HELP"), Err(TooManyArguments));
 }

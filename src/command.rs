@@ -1,9 +1,7 @@
 //! The directions the core gives the Pico, and the [`function`](Command::parse) that turns an input into a direction.
-use crate::{
-    command::theme::Theme,
-    error::Error::{MissingArgument, UnknownCommand},
-};
+use crate::error::Error::{MissingArgument, UnknownCommand};
 
+pub mod help;
 pub mod pin;
 pub mod temp;
 pub mod theme;
@@ -16,7 +14,9 @@ pub enum Command {
     /// Directs the Pico to read the chip's temperature
     ReadTemp,
     /// Directs the Pico to set the theme to a [`Theme`]
-    SetTheme(Theme),
+    SetTheme(theme::Theme),
+    /// Directs the Pico to show a list of commands or information about a specific command
+    ShowHelp(Option<help::Topic>),
 }
 
 impl Command {
@@ -28,6 +28,7 @@ impl Command {
             Some("pin") => pin::parse(words),
             Some("theme") => theme::parse(words),
             Some("temp") => temp::parse(words),
+            Some("help") => help::parse(words),
             Some(_) => Err(UnknownCommand),
             None => Err(MissingArgument),
         }
