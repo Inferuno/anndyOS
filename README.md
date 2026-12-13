@@ -1,6 +1,9 @@
 # anndyOS
 A cozy terminal operating system built for a Raspberry Pi Pico 2 W
 
+![Cabin laying in a forest with a campfire next to it.](assets/banner_showcase.png)
+*Banner art by KIRI ([VGen](https://vgen.co/pixelartkiri))*
+
 **Status:** building the core
 
 ## Why?
