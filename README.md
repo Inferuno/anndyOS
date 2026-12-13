@@ -45,3 +45,15 @@ All chcked boxes are only done in core
 - [ ] Real time over Wi-Fi
 - [ ] Settings saved across restarts
 - [ ] Login and logout from a real password
+
+## Philosophy
+I wanted complete control
+and understanding over my own little computer.
+
+This project is an exploration and entrance
+into many things I've admired, most notabely: 
+interacting with the hardware itself (operating system).
+
+The goal was never to have a full computer,
+no, it was to have a peice of my
+imagination and goals come to exist.
