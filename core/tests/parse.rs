@@ -1,15 +1,15 @@
 //! Integration tests for `Command::parse()`
 
-use anndyos::command::Command;
-use anndyos::command::help;
-use anndyos::command::pin::PinError;
-use anndyos::command::pin::State;
-use anndyos::command::theme::Theme::{Dawn, Day, Dusk, Dynamic, Night, Sunrise, Sunset};
-use anndyos::command::theme::ThemeError;
-use anndyos::error::Error;
-use anndyos::error::Error::MissingArgument;
-use anndyos::error::Error::TooManyArguments;
-use anndyos::error::Error::UnknownCommand;
+use anndyos_core::command::Command;
+use anndyos_core::command::help;
+use anndyos_core::command::pin::PinError;
+use anndyos_core::command::pin::State;
+use anndyos_core::command::theme::Theme::{Dawn, Day, Dusk, Dynamic, Night, Sunrise, Sunset};
+use anndyos_core::command::theme::ThemeError;
+use anndyos_core::error::Error;
+use anndyos_core::error::Error::MissingArgument;
+use anndyos_core::error::Error::TooManyArguments;
+use anndyos_core::error::Error::UnknownCommand;
 
 // --------- pin ---------- //
 
