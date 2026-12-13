@@ -1,7 +1,7 @@
 # anndyOS
 A cozy terminal operating system built for a Raspberry Pi Pico 2 W
 
-Status: building the core
+**Status:** building the core
 
 ## Why?
 I wanted to have an isolated device I can completely control,
@@ -14,3 +14,34 @@ a dynamic banner that uses your real time, weather, and moon phase!
 - Runs on the Raspberry Pi Pico 2 W.
 - Displays on a 320x240px screen (Waveshare Pico-ResTouch-LCD-2.8).
 - Text is from your computer (connected over USB).
+
+## Features
+All chcked boxes are only done in core
+
+**Commands:**
+- [x] `pin`: sets a GPIO pin's output state
+- [x] `temp`: reads the chip's tempature
+- [x] `help`: shows the command list or information for a command
+- [x] `credits`: shows project credits
+- [x] `banner`: toggles the banners visibility state
+
+
+**Banner:**
+- [ ] Art assets
+- [ ] Palettes based off of time of day
+- [ ] Dynamic follows the real time and sets the colors
+- [ ] Weather effects from the live forecast
+- [ ] The moon phase
+- [ ] Campfire, lights out late, fireflies, etc
+
+**Terminal:**
+- [ ] Flags (`--help`, `--flags`, `--options`, `--screenshot`, `--skip`)
+- [ ] Help text taken from help.toml
+- [ ] Follow up questions
+
+**Hardware:**
+- [ ] Running on the Pico 2 W with the 320x240 screen
+- [ ] Typing over USB from a computer
+- [ ] Real time over Wi-Fi
+- [ ] Settings saved across restarts
+- [ ] Login and logout from a real password
