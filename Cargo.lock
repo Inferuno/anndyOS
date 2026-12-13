@@ -3,5 +3,9 @@
 version = 4
 
 [[package]]
+name = "anndyos-banner"
+version = "0.1.0"
+
+[[package]]
 name = "anndyos_core"
 version = "0.1.0"
