@@ -30,7 +30,7 @@ All chcked boxes are only done in core
 
 
 **Banner:**
-- [ ] Art assets
+- [x] Art assets
 - [ ] Palettes based off of time of day
 - [ ] Dynamic follows the real time and sets the colors
 - [ ] Weather effects from the live forecast
@@ -54,7 +54,7 @@ I wanted complete control
 and understanding over my own little computer.
 
 This project is an exploration and entrance
-into many things I've admired, most notabely: 
+into many things I've admired, most notabely:
 interacting with the hardware itself (operating system).
 
 The goal was never to have a full computer,

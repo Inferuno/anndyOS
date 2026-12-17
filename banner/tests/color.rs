@@ -29,6 +29,12 @@ fn too_large_hex_panics() {
 
 #[test]
 #[should_panic]
+fn too_short_hex_panics() {
+    Color::hex_to_rgb("#ac52");
+}
+
+#[test]
+#[should_panic]
 fn bad_hex_panics() {
     Color::hex_to_rgb("#hf236cz");
 }

@@ -1,6 +1,12 @@
 [package]
-name = "anndyos-banner"
-version = "0.1.0"
-edition = "2024"
+    name = "anndyos-banner"
+    version = "0.1.0"
+    edition = "2024"
 
 [dependencies]
+
+[build-dependencies]
+    toml = "0.9"
+
+[dev-dependencies]
+    toml = "0.9"
