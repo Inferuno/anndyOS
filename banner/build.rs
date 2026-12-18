@@ -7,7 +7,6 @@ fn main() {
     let palettes = std::fs::read_to_string(PALETTES_PATH).expect("couldn't read the file");
 
     println!("cargo::rerun-if-changed={PALETTES_PATH}");
-    println!("cargo::warning=read {} bytes", palettes.len());
 
     let table: toml::Table = palettes.parse().expect("not valid TOML");
 

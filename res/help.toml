@@ -153,8 +153,6 @@ Available flags:
     -s, --screenshot  Shows a screenshot-ready page
 """
 
-    screenshot = "WRITE CREDITS"
-
 
 [banner]
     help = """

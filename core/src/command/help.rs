@@ -1,4 +1,5 @@
 //! A command to give directions to the Pico to give back information on other commands
+include!(concat!(env!("OUT_DIR"), "/help.rs"));
 
 use crate::{command::Command, error::Error};
 use core::str::SplitWhitespace;

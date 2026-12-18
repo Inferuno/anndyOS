@@ -1,4 +1,5 @@
 //! A command to give directions to the Pico to give show the project credits
+include!(concat!(env!("OUT_DIR"), "/credits.rs"));
 
 use crate::{command::Command, error::Error};
 use core::str::SplitWhitespace;

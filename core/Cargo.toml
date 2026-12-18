@@ -1,6 +1,12 @@
 [package]
-    name = "anndyos_core"
+    name = "anndyos-core"
     version = "0.1.0"
     edition = "2024"
 
 [dependencies]
+
+[build-dependencies]
+    toml.workspace = true
+
+[dev-dependencies]
+    toml.workspace = true

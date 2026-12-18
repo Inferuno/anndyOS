@@ -1,0 +1,30 @@
+# the info for the `credits` command
+
+generic = """
+anndyOS
+    A cozy terminal OS for the Pico 2 W
+
+Made by:
+    Inferuno
+
+Banner art:
+    KIRI (@pixelartkiri)
+
+Build with:
+    Rust, toml
+
+Source:
+    github.com/Inferuno/anndyOS
+"""
+
+screenshot = """
+            anndyOS
+
+  A cozy terminal operating system
+  built for a Raspberry Pi Pico 2 W
+
+  made by     Inferuno
+  art by      kiri (@pixelartkiri)
+
+  github.com/Inferuno/anndyOS
+"""
