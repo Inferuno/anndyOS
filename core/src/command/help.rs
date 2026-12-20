@@ -15,6 +15,10 @@ pub enum Topic {
     Temp,
     /// Documentation for the "theme" command
     Theme,
+    /// Documentation for the "banner" command
+    Banner,
+    /// Documentation for the "credits" command
+    Credits,
 }
 
 /// The specific errors that the `help` command can have
