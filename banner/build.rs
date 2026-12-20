@@ -117,10 +117,11 @@ fn main() {
                     }
 
                     code.push_str(&format!(
-                "/// Pallete indexs for the asset {}/{}\n pub const ASSET_{}: [[u8; {}]; {}] = [",
+                "/// Pallete indexs for the asset {}/{}\n pub const ASSET_{}_{}: [[u8; {}]; {}] = [",
                 path.file_name().unwrap().to_str().unwrap(),
                 sub_path.file_stem().unwrap().to_str().unwrap(),
                 path.file_stem().unwrap().to_str().unwrap().to_uppercase(),
+                sub_path.file_stem().unwrap().to_str().unwrap().to_uppercase(),
                 width,
                 height
             ));

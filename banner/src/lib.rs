@@ -5,3 +5,4 @@
 pub mod palette;
 
 include!(concat!(env!("OUT_DIR"), "/palettes.rs"));
+include!(concat!(env!("OUT_DIR"), "/assets.rs"));
