@@ -17,13 +17,15 @@ fn main() {
     let out_dir = std::env::var("OUT_DIR").expect("no OUT_DIR");
     let mut code = String::new();
 
+    code.push_str(&format!("type Pallete = [ u16; 40];\n\n"));
+
     for (name, value) in &table {
         let Some(colors) = value.as_array() else {
             panic!("{name} isn't a list")
         };
 
         code.push_str(&format!(
-            "/// The {} theme's palette, in RGB565\npub const {}: [u16; 40] = [\n",
+            "/// The {} theme's palette, in RGB565\npub const {}: Pallete = [\n",
             name,
             name.to_uppercase()
         ));
@@ -71,7 +73,6 @@ fn main() {
             if size.next() != None {
                 panic!("invalid size")
             }
-
             code.push_str(&format!(
                 "/// Pallete indexs for the asset {}\n pub const ASSET_{}: [[u8; {}]; {}] = [",
                 path.file_stem().unwrap().to_str().unwrap(),
