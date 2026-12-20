@@ -31,3 +31,5 @@ AIDX 1
 1 2 2 1
 0 1 1 0
 ```
+
+The 1 here means that if I ever update it any files under the first version are fine.

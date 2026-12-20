@@ -1,9 +1,13 @@
 #[path = "src/palette.rs"]
 mod palette;
 
+use std::fs;
+
 const PALETTES_PATH: &str = "../res/palettes.toml";
+const ASSETS_PATH: &str = "../assets/encoded/";
 
 fn main() {
+    // --------- palettes --------- //
     let palettes = std::fs::read_to_string(PALETTES_PATH).expect("couldn't read the file");
 
     println!("cargo::rerun-if-changed={PALETTES_PATH}");
@@ -39,4 +43,105 @@ fn main() {
     }
 
     std::fs::write(format!("{out_dir}/palettes.rs"), code).expect("couldn't write palettes.rs");
+
+    // --------- aidx(s) --------- //
+    let out_dir = std::env::var("OUT_DIR").expect("no OUT_DIR");
+    let mut code = String::new();
+
+    for entry in fs::read_dir(ASSETS_PATH).unwrap() {
+        let path = entry.unwrap().path();
+
+        if path.extension().is_some_and(|ext| ext == "aidx") {
+            let text = fs::read_to_string(&path).unwrap();
+
+            let mut lines = text.lines();
+
+            if lines.next() != Some("AIDX 1") {
+                panic!("not an AIDX file")
+            }
+
+            let mut size = lines
+                .next()
+                .expect("should have a size limit")
+                .split_whitespace();
+
+            let width = size.next().expect("invalid size");
+            let height = size.next().expect("invalid size");
+
+            if size.next() != None {
+                panic!("invalid size")
+            }
+
+            code.push_str(&format!(
+                "/// Pallete indexs for the asset {}\n pub const ASSET_{}: [[u8; {}]; {}] = [",
+                path.file_stem().unwrap().to_str().unwrap(),
+                path.file_stem().unwrap().to_str().unwrap().to_uppercase(),
+                width,
+                height
+            ));
+
+            for line in lines {
+                code.push('[');
+
+                for index in line.split_whitespace() {
+                    code.push_str(&format!("{}, ", index));
+                }
+
+                code.push_str(&format!("],\n"));
+            }
+
+            code.push_str(&format!("];\n\n"));
+        } else {
+            for entry in fs::read_dir(&path).unwrap() {
+                let sub_path = entry.unwrap().path();
+
+                if sub_path.extension().is_some_and(|ext| ext == "aidx") {
+                    let text = fs::read_to_string(&sub_path).unwrap();
+
+                    let mut lines = text.lines();
+
+                    if lines.next() != Some("AIDX 1") {
+                        panic!("not an AIDX file")
+                    }
+
+                    let mut size = lines
+                        .next()
+                        .expect("should have a size limit")
+                        .split_whitespace();
+
+                    let width = size.next().expect("invalid size");
+                    let height = size.next().expect("invalid size");
+
+                    if size.next() != None {
+                        panic!("invalid size")
+                    }
+
+                    code.push_str(&format!(
+                "/// Pallete indexs for the asset {}/{}\n pub const ASSET_{}: [[u8; {}]; {}] = [",
+                path.file_name().unwrap().to_str().unwrap(),
+                sub_path.file_stem().unwrap().to_str().unwrap(),
+                path.file_stem().unwrap().to_str().unwrap().to_uppercase(),
+                width,
+                height
+            ));
+
+                    for line in lines {
+                        code.push('[');
+
+                        for index in line.split_whitespace() {
+                            code.push_str(&format!("{}, ", index));
+                        }
+
+                        code.push_str(&format!("],\n"));
+                    }
+
+                    code.push_str(&format!("];\n\n"));
+                } else {
+                    panic!("no sub-folders of sub-folders")
+                }
+            }
+        }
+    }
+
+    std::fs::write(format!("{out_dir}/assets.rs"), code).expect("couldn't write assets.rs");
 }
