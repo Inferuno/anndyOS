@@ -17,7 +17,9 @@ fn main() {
     let out_dir = std::env::var("OUT_DIR").expect("no OUT_DIR");
     let mut code = String::new();
 
-    code.push_str(&format!("type Pallete = [ u16; 40];\n\n"));
+    code.push_str(&format!(
+        "/// a pallete: 40 RGB565's \npub type Palette = [ u16; 40];\n\n"
+    ));
 
     for (name, value) in &table {
         let Some(colors) = value.as_array() else {
@@ -25,7 +27,7 @@ fn main() {
         };
 
         code.push_str(&format!(
-            "/// The {} theme's palette, in RGB565\npub const {}: Pallete = [\n",
+            "/// The {} theme's palette, in RGB565\npub const {}: Palette = [\n",
             name,
             name.to_uppercase()
         ));

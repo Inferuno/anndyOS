@@ -2,6 +2,8 @@
 
 #![no_std]
 #![warn(missing_docs)]
+
+pub mod asset;
 pub mod palette;
 
 /// Every palette (findable in `res/palette.toml`), in RGB565
