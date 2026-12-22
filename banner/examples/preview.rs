@@ -16,7 +16,6 @@ fn main() {
         [40, 28],
         Light::Sun,
         650,
-        3,
         Campfire::Unlit,
     );
 

@@ -7,7 +7,6 @@ use crate::{
         ASSET_FLAME_FLAME03, ASSET_FLAME_FLAME04, ASSET_GLOW, ASSET_GROUND, ASSET_HALO,
         ASSET_HOUSE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN, ASSET_TREE,
     },
-    canvas::Campfire::Lit,
     palettes,
     placements::{CAMPFIRE_WITHOUT_FLAME, FLAME, GROUND, HOUSE, SKY, TREE},
 };
@@ -57,7 +56,6 @@ impl Canvas {
         light_center: [i16; 2],
         light: Light,
         drift: i16,
-        flame_frame: usize,
         campfire_state: Campfire,
     ) {
         self.draw_asset(&ASSET_SKY, palette, &SKY);
