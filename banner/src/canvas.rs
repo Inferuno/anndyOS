@@ -3,12 +3,20 @@
 use crate::{
     asset,
     assets::{
-        ASSET_CAMPFIRE_WITHOUT_FLAME, ASSET_CLOUD, ASSET_FLAME_FLAME02, ASSET_GLOW, ASSET_GROUND,
-        ASSET_HALO, ASSET_HOUSE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN, ASSET_TREE,
+        ASSET_CAMPFIRE_WITHOUT_FLAME, ASSET_CLOUD, ASSET_FLAME_FLAME01, ASSET_FLAME_FLAME02,
+        ASSET_FLAME_FLAME03, ASSET_FLAME_FLAME04, ASSET_GLOW, ASSET_GROUND, ASSET_HALO,
+        ASSET_HOUSE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN, ASSET_TREE,
     },
     palettes,
-    placements::{CAMPFIRE_WITHOUT_FLAME, CLOUD, FLAME, GROUND, HOUSE, SKY, STREAKS, TREE},
+    placements::{CAMPFIRE_WITHOUT_FLAME, FLAME, GROUND, HOUSE, SKY, TREE},
 };
+
+const FLAMES: [&[[u8; 16]; 16]; 4] = [
+    &ASSET_FLAME_FLAME01,
+    &ASSET_FLAME_FLAME02,
+    &ASSET_FLAME_FLAME03,
+    &ASSET_FLAME_FLAME04,
+];
 
 /// The light in the sky
 pub enum Light {
@@ -32,7 +40,14 @@ impl Canvas {
     }
 
     /// draws assets to the canvas
-    pub fn draw(&mut self, palette: &[u16; 40], light_center: [i16; 2], light: Light) {
+    pub fn draw(
+        &mut self,
+        palette: &[u16; 40],
+        light_center: [i16; 2],
+        light: Light,
+        drift: i16,
+        flame_frame: usize,
+    ) {
         self.draw_asset(&ASSET_SKY, palette, &SKY);
 
         self.draw_asset(
@@ -57,7 +72,7 @@ impl Canvas {
             &[Self::place(light_center, light_asset)],
         );
 
-        self.draw_asset(&ASSET_STREAKS, palette, &STREAKS);
+        self.slide(&ASSET_STREAKS, palette, drift / 2);
         self.draw_asset(&ASSET_GROUND, palette, &GROUND);
         self.draw_asset(&ASSET_TREE, palette, &TREE);
         self.draw_asset(&ASSET_HOUSE, palette, &HOUSE);
@@ -66,8 +81,8 @@ impl Canvas {
             palette,
             &CAMPFIRE_WITHOUT_FLAME,
         );
-        self.draw_asset(&ASSET_FLAME_FLAME02, palette, &FLAME);
-        self.draw_asset(&ASSET_CLOUD, palette, &CLOUD);
+        self.draw_asset(FLAMES[flame_frame % FLAMES.len()], palette, &FLAME);
+        self.slide(&ASSET_CLOUD, palette, drift);
     }
 
     /// gives you back the pixels of a canvas
@@ -110,5 +125,16 @@ impl Canvas {
             (light_center[0] - W as i16 / 2) as i16,
             (light_center[1] - H as i16 / 2) as i16,
         ]
+    }
+
+    fn slide<const W: usize, const H: usize>(
+        &mut self,
+        asset: &[[u8; W]; H],
+        palette: &palettes::Palette,
+        moved_right: i16,
+    ) {
+        let moved_right = moved_right.rem_euclid(320);
+
+        self.draw_asset(&asset, palette, &[[moved_right, 0], [moved_right - 320, 0]]);
     }
 }

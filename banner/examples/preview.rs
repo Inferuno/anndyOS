@@ -11,7 +11,7 @@ fn to_rgb888(color: u16) -> [u8; 3] {
 
 fn main() {
     let mut canvas = Canvas::new();
-    canvas.draw(&palettes::SUNRISE, [40, 28], Light::Sun);
+    canvas.draw(&palettes::SUNRISE, [40, 28], Light::Sun, 650, 3);
 
     let pixels = canvas.pixels();
 
