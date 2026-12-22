@@ -4,6 +4,7 @@
 #![warn(missing_docs)]
 
 pub mod asset;
+pub mod canvas;
 pub mod palette;
 
 /// Every palette (findable in `res/palette.toml`), in RGB565
@@ -14,4 +15,9 @@ pub mod palettes {
 /// Every assets (findable in `assets/encoded`), in index format
 pub mod assets {
     include!(concat!(env!("OUT_DIR"), "/assets.rs"));
+}
+
+/// Every placement (findable in `res/placement.toml`), in [ x, y ]
+pub mod placements {
+    include!(concat!(env!("OUT_DIR"), "/placement.rs"));
 }

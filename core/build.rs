@@ -8,8 +8,6 @@ fn main() {
 
     let helps = std::fs::read_to_string(HELP_PATH).expect("couldn't read the file");
 
-    println!("cargo::rerun-if-changed={HELP_PATH}");
-
     let table: toml::Table = helps.parse().expect("not valid TOML");
 
     let out_dir = std::env::var("OUT_DIR").expect("no OUT_DIR");
@@ -72,8 +70,6 @@ fn main() {
     // --------- credits.toml --------- //
 
     let credits = std::fs::read_to_string(CREDITS_PATH).expect("couldn't read the file");
-
-    println!("cargo::rerun-if-changed={CREDITS_PATH}");
 
     let table: toml::Table = credits.parse().expect("not valid TOML");
 

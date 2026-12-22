@@ -4,13 +4,12 @@ mod palette;
 use std::fs;
 
 const PALETTES_PATH: &str = "../res/palettes.toml";
+const PLACEMENT_PATH: &str = "../res/placement.toml";
 const ASSETS_PATH: &str = "../assets/encoded/";
 
 fn main() {
     // --------- palettes --------- //
     let palettes = std::fs::read_to_string(PALETTES_PATH).expect("couldn't read the file");
-
-    println!("cargo::rerun-if-changed={PALETTES_PATH}");
 
     let table: toml::Table = palettes.parse().expect("not valid TOML");
 
@@ -148,4 +147,43 @@ fn main() {
     }
 
     std::fs::write(format!("{out_dir}/assets.rs"), code).expect("couldn't write assets.rs");
+
+    // --------- placement --------- //
+    let placement = std::fs::read_to_string(PLACEMENT_PATH).expect("couldn't read the file");
+
+    let table: toml::Table = placement.parse().expect("not valid TOML");
+
+    let out_dir = std::env::var("OUT_DIR").expect("no OUT_DIR");
+    let mut code = String::new();
+
+    for (name, value) in &table {
+        let Some(positions) = value.as_table() else {
+            panic!("{name} isn't a table")
+        };
+
+        code.push_str(&format!(
+            "/// position(s) for the asset {}\npub const {}: [[i16; 2]; {}] = [\n",
+            name,
+            name.to_uppercase(),
+            positions.len()
+        ));
+
+        for (_, position) in positions {
+            let [x, y] = position
+                .as_array()
+                .expect("position isn't an array")
+                .as_slice()
+            else {
+                panic!("{name}: a position needs exactly 2 numbers")
+            };
+            code.push_str(&format!(
+                "[ {}, {} ],\n",
+                x.as_integer().expect("must be a whole number"),
+                y.as_integer().expect("must be whole")
+            ));
+        }
+        code.push_str(&format!("];\n\n"));
+    }
+
+    std::fs::write(format!("{out_dir}/placement.rs"), code).expect("couldn't write placement.rs");
 }

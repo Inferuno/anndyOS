@@ -1,0 +1,46 @@
+# The placement of every static asset on the banner
+
+[sky]
+    1 = [0, 0]
+
+[streaks]
+    1 = [0, 0]
+
+[ground]
+    1 = [0, 0]
+
+[tree]
+    1 = [9, 23]
+    2 = [40, 18]
+    3 = [68, 27]
+    4 = [97, 21]
+    5 = [123, 28]
+    6 = [161, 17]
+    7 = [252, 26]
+    8 = [283, 19]
+
+[house]
+    1 = [178, 7]
+
+[campfire_without_flame]
+    1 = [231, 43]
+
+# every flame frame starts in the same spot
+[flame]
+    1 = [234, 35]
+
+[cloud]
+    1 = [0, 0]
+
+# REMOVE LATER
+[glow]
+    1 = [-103, 32]
+
+[halo]
+    1 = [51, -10]
+
+[sun]
+    1 = [57, -4]
+
+[moon]
+    1 = [57, -4]
