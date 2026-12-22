@@ -1,4 +1,5 @@
-use anndyos_banner::canvas::Canvas;
+use anndyos_banner::canvas::{Canvas, Light};
+use anndyos_banner::palettes;
 
 fn to_rgb888(color: u16) -> [u8; 3] {
     let red = color >> 11;
@@ -10,7 +11,7 @@ fn to_rgb888(color: u16) -> [u8; 3] {
 
 fn main() {
     let mut canvas = Canvas::new();
-    canvas.draw();
+    canvas.draw(&palettes::SUNRISE, [40, 28], Light::Sun);
 
     let pixels = canvas.pixels();
 

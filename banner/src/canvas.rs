@@ -4,13 +4,19 @@ use crate::{
     asset,
     assets::{
         ASSET_CAMPFIRE_WITHOUT_FLAME, ASSET_CLOUD, ASSET_FLAME_FLAME02, ASSET_GLOW, ASSET_GROUND,
-        ASSET_HALO, ASSET_HOUSE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_TREE,
+        ASSET_HALO, ASSET_HOUSE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN, ASSET_TREE,
     },
     palettes,
-    placements::{
-        CAMPFIRE_WITHOUT_FLAME, CLOUD, FLAME, GLOW, GROUND, HALO, HOUSE, MOON, SKY, STREAKS, TREE,
-    },
+    placements::{CAMPFIRE_WITHOUT_FLAME, CLOUD, FLAME, GROUND, HOUSE, SKY, STREAKS, TREE},
 };
+
+/// The light in the sky
+pub enum Light {
+    /// The sun, for day
+    Sun,
+    /// The moon, for night
+    Moon,
+}
 
 /// A 320 x 60 pixel image
 pub struct Canvas {
@@ -26,16 +32,31 @@ impl Canvas {
     }
 
     /// draws assets to the canvas
-    pub fn draw(&mut self) {
-        let palette = &palettes::NIGHT;
-
+    pub fn draw(&mut self, palette: &[u16; 40], light_center: [i16; 2], light: Light) {
         self.draw_asset(&ASSET_SKY, palette, &SKY);
-        // remove later
-        self.draw_asset(&ASSET_HALO, palette, &HALO);
-        self.draw_asset(&ASSET_GLOW, palette, &GLOW);
-        self.draw_asset(&ASSET_MOON, palette, &MOON);
 
-        //
+        self.draw_asset(
+            &ASSET_GLOW,
+            palette,
+            &[Self::place([light_center[0], 47], &ASSET_GLOW)],
+        );
+        self.draw_asset(
+            &ASSET_HALO,
+            palette,
+            &[Self::place(light_center, &ASSET_HALO)],
+        );
+
+        let light_asset = match light {
+            Light::Sun => &ASSET_SUN,
+            Light::Moon => &ASSET_MOON,
+        };
+
+        self.draw_asset(
+            &ASSET_SUN,
+            palette,
+            &[Self::place(light_center, light_asset)],
+        );
+
         self.draw_asset(&ASSET_STREAKS, palette, &STREAKS);
         self.draw_asset(&ASSET_GROUND, palette, &GROUND);
         self.draw_asset(&ASSET_TREE, palette, &TREE);
@@ -79,5 +100,15 @@ impl Canvas {
                 }
             }
         }
+    }
+
+    fn place<const W: usize, const H: usize>(
+        light_center: [i16; 2],
+        _asset: &[[u8; W]; H],
+    ) -> [i16; 2] {
+        [
+            (light_center[0] - W as i16 / 2) as i16,
+            (light_center[1] - H as i16 / 2) as i16,
+        ]
     }
 }
