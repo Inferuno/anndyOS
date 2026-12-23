@@ -44,7 +44,7 @@ pub struct Canvas {
 
 impl Canvas {
     /// Creates a new, empty canvas (all black)
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {
             pixels: [[0u16; 320]; 240],
         }
