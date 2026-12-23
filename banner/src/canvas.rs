@@ -1,7 +1,7 @@
 //! Draw each asset onto a canvas
 
 use crate::{
-    asset,
+    asset::to_color,
     assets::{
         ASSET_CAMPFIRE_WITHOUT_FLAME, ASSET_CLOUD, ASSET_FIELD, ASSET_FLAME_FLAME01,
         ASSET_FLAME_FLAME02, ASSET_FLAME_FLAME03, ASSET_FLAME_FLAME04, ASSET_GLOW, ASSET_GROUND,
@@ -104,12 +104,10 @@ impl Canvas {
         palette: &palettes::Palette,
         placement: &[[i16; 2]],
     ) {
-        let asset = asset::to_rgb565(asset, palette);
-
         for pos in placement {
             for (y, row) in asset.iter().enumerate() {
-                for (x, color) in row.iter().enumerate() {
-                    if color == &63519 {
+                for (x, slot) in row.iter().enumerate() {
+                    if slot == &0 {
                         continue;
                     }
                     let draw_pixel: [i16; 2] = [pos[0] + x as i16, pos[1] + y as i16];
@@ -118,7 +116,8 @@ impl Canvas {
                         continue;
                     }
 
-                    self.pixels[draw_pixel[1] as usize][draw_pixel[0] as usize] = *color;
+                    self.pixels[draw_pixel[1] as usize][draw_pixel[0] as usize] =
+                        to_color(*slot, palette);
                 }
             }
         }
