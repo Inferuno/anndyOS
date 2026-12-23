@@ -1,7 +1,7 @@
 //! Integration tests for `asset.rs`
 
-use anndyos_banner::asset::to_color;
-use anndyos_banner::palettes::NIGHT;
+use anndyos_screen::asset::to_color;
+use anndyos_screen::palettes::NIGHT;
 
 #[test]
 fn a_slot_becomes_the_palette_color_one_before_it() {

@@ -1,7 +1,7 @@
 //! Integration tests for `build.rs`
 
-use anndyos_banner::palette::Color;
-use anndyos_banner::palettes::DAWN;
+use anndyos_screen::palette::Color;
+use anndyos_screen::palettes::DAWN;
 
 #[test]
 fn a_palette_in_palette_toml_is_the_same_in_the_const() {

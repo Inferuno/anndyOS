@@ -1,5 +1,5 @@
-use anndyos_banner::canvas::{Campfire, Canvas, Light};
-use anndyos_banner::palettes;
+use anndyos_screen::canvas::{Campfire, Canvas, Light};
+use anndyos_screen::palettes;
 
 fn to_rgb888(color: u16) -> [u8; 3] {
     let red = color >> 11;

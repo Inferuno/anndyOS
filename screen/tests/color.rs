@@ -1,6 +1,6 @@
 //! Integration tests for struct `Color`
 
-use anndyos_banner::palette::Color;
+use anndyos_screen::palette::Color;
 
 // --------- hex_to_rgb --------- //
 #[test]

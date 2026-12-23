@@ -3,14 +3,14 @@
 version = 4
 
 [[package]]
-name = "anndyos-banner"
+name = "anndyos-core"
 version = "0.1.0"
 dependencies = [
  "toml",
 ]
 
 [[package]]
-name = "anndyos-core"
+name = "anndyos-screen"
 version = "0.1.0"
 dependencies = [
  "toml",
