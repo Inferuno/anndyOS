@@ -3,12 +3,13 @@
 use crate::{
     asset,
     assets::{
-        ASSET_CAMPFIRE_WITHOUT_FLAME, ASSET_CLOUD, ASSET_FLAME_FLAME01, ASSET_FLAME_FLAME02,
-        ASSET_FLAME_FLAME03, ASSET_FLAME_FLAME04, ASSET_GLOW, ASSET_GROUND, ASSET_HALO,
-        ASSET_HOUSE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN, ASSET_TREE,
+        ASSET_CAMPFIRE_WITHOUT_FLAME, ASSET_CLOUD, ASSET_FIELD, ASSET_FLAME_FLAME01,
+        ASSET_FLAME_FLAME02, ASSET_FLAME_FLAME03, ASSET_FLAME_FLAME04, ASSET_GLOW, ASSET_GROUND,
+        ASSET_HALO, ASSET_HOUSE, ASSET_LAKE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN,
+        ASSET_TREE,
     },
     palettes,
-    placements::{CAMPFIRE_WITHOUT_FLAME, FLAME, GROUND, HOUSE, SKY, TREE},
+    placements::{CAMPFIRE_WITHOUT_FLAME, FIELD, FLAME, GROUND, HOUSE, LAKE, SKY, TREE},
 };
 
 const FLAMES: [&[[u8; 16]; 16]; 4] = [
@@ -38,14 +39,14 @@ pub enum Light {
 
 /// A 320 x 60 pixel image
 pub struct Canvas {
-    pixels: [[u16; 320]; 60],
+    pixels: [[u16; 320]; 240],
 }
 
 impl Canvas {
     /// Creates a new, empty canvas (all black)
     pub fn new() -> Self {
         Self {
-            pixels: [[0u16; 320]; 60],
+            pixels: [[0u16; 320]; 240],
         }
     }
 
@@ -77,7 +78,7 @@ impl Canvas {
         };
 
         self.draw_asset(
-            &ASSET_SUN,
+            &light_asset,
             palette,
             &[Self::place(light_center, light_asset)],
         );
@@ -85,13 +86,15 @@ impl Canvas {
         self.slide(&ASSET_STREAKS, palette, drift / 2);
         self.slide(&ASSET_CLOUD, palette, drift);
         self.draw_asset(&ASSET_GROUND, palette, &GROUND);
+        self.draw_asset(&ASSET_FIELD, palette, &FIELD);
+        self.draw_asset(&ASSET_LAKE, palette, &LAKE);
         self.draw_asset(&ASSET_TREE, palette, &TREE);
         self.draw_asset(&ASSET_HOUSE, palette, &HOUSE);
         self.draw_campfire(campfire_state, palette);
     }
 
     /// gives you back the pixels of a canvas
-    pub fn pixels(&self) -> &[[u16; 320]; 60] {
+    pub fn pixels(&self) -> &[[u16; 320]; 240] {
         &self.pixels
     }
 
@@ -103,16 +106,15 @@ impl Canvas {
     ) {
         let asset = asset::to_rgb565(asset, palette);
 
-        for (y, row) in asset.iter().enumerate() {
-            for (x, color) in row.iter().enumerate() {
-                if color == &63519 {
-                    continue;
-                }
-
-                for pos in placement {
+        for pos in placement {
+            for (y, row) in asset.iter().enumerate() {
+                for (x, color) in row.iter().enumerate() {
+                    if color == &63519 {
+                        continue;
+                    }
                     let draw_pixel: [i16; 2] = [pos[0] + x as i16, pos[1] + y as i16];
 
-                    if !(0..320).contains(&draw_pixel[0]) || !(0..60).contains(&draw_pixel[1]) {
+                    if !(0..320).contains(&draw_pixel[0]) || !(0..240).contains(&draw_pixel[1]) {
                         continue;
                     }
 

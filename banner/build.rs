@@ -8,6 +8,11 @@ const PLACEMENT_PATH: &str = "../res/placement.toml";
 const ASSETS_PATH: &str = "../assets/encoded/";
 
 fn main() {
+    println!("cargo::rerun-if-changed=build.rs");
+    println!("cargo::rerun-if-changed={PALETTES_PATH}");
+    println!("cargo::rerun-if-changed={PLACEMENT_PATH}");
+    println!("cargo::rerun-if-changed={ASSETS_PATH}");
+
     // --------- palettes --------- //
     let palettes = std::fs::read_to_string(PALETTES_PATH).expect("couldn't read the file");
 
