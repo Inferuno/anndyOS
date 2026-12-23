@@ -6,6 +6,7 @@ use std::fs;
 const PALETTES_PATH: &str = "../res/palettes.toml";
 const PLACEMENT_PATH: &str = "../res/placement.toml";
 const ASSETS_PATH: &str = "../assets/encoded/";
+const FONT_PATH: &str = "../res/font/spleen-6x12.bdf";
 
 fn main() {
     println!("cargo::rerun-if-changed=build.rs");
@@ -191,4 +192,41 @@ fn main() {
     }
 
     std::fs::write(format!("{out_dir}/placement.rs"), code).expect("couldn't write placement.rs");
+
+    // --------- font --------- //
+    let font = std::fs::read_to_string(FONT_PATH).expect("couldn't read the file");
+
+    let out_dir = std::env::var("OUT_DIR").expect("no OUT_DIR");
+    let mut code = String::new();
+
+    let mut lines = font.lines();
+
+    code.push_str("///all characters in the font\npub const FONT: [[u8; 12]; 97] = [");
+    while let Some(line) = lines.next() {
+        let Some(number) = line.strip_prefix("ENCODING ") else {
+            continue;
+        };
+
+        let number: u32 = number.parse().expect("ENCODING should be a number");
+
+        if !(32..=126).contains(&number) {
+            continue;
+        }
+
+        lines
+            .find(|&line| line == "BITMAP")
+            .expect("a letter should have a BITMAP");
+
+        code.push_str("[\n");
+        for _ in 0..12 {
+            let row = lines.next().expect("a letter should have 12 rows");
+
+            code.push_str(&format!("0x{row}, "));
+        }
+        code.push_str("],\n");
+    }
+
+    code.push_str("[0x00, 0x00, 0x00, 0x00, 0x30, 0x48, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00],\n[0x00, 0x00, 0x00, 0x20, 0x30, 0x78, 0xB0, 0x20, 0x00, 0x00, 0x00, 0x00],\n];");
+
+    std::fs::write(format!("{out_dir}/font.rs"), code).expect("couldn't write font.rs");
 }

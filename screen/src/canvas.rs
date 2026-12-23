@@ -8,6 +8,7 @@ use crate::{
         ASSET_HALO, ASSET_HOUSE, ASSET_LAKE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN,
         ASSET_TREE,
     },
+    font::FONT,
     palettes,
     placements::{CAMPFIRE_WITHOUT_FLAME, FIELD, FLAME, GROUND, HOUSE, LAKE, SKY, TREE},
 };
@@ -161,6 +162,27 @@ impl Canvas {
                     &CAMPFIRE_WITHOUT_FLAME,
                 );
                 self.draw_asset(FLAMES[flame_frame % FLAMES.len()], palette, &FLAME);
+            }
+        }
+    }
+
+    /// draw a single letter to the canvas at your position in your color
+    pub fn draw_letter(&mut self, letter: &[u8; 12], pos: [i16; 2], color: u16) {
+        for (y, &row) in letter.iter().enumerate() {
+            for x in 0..6 {
+                let bit = (row >> (7 - x)) & 1;
+
+                if bit == 0 {
+                    continue;
+                }
+
+                let draw_pixel: [i16; 2] = [pos[0] + x, pos[1] + y as i16];
+
+                if !(0..320).contains(&draw_pixel[0]) || !(0..240).contains(&draw_pixel[1]) {
+                    continue;
+                }
+
+                self.pixels[draw_pixel[1] as usize][draw_pixel[0] as usize] = color;
             }
         }
     }

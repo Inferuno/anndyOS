@@ -21,3 +21,8 @@ pub mod assets {
 pub mod placements {
     include!(concat!(env!("OUT_DIR"), "/placement.rs"));
 }
+
+/// Every character in the font (findable in `res/font/spleen-6x12.bdf`), as 12 rows of bits
+pub mod font {
+    include!(concat!(env!("OUT_DIR"), "/font.rs"));
+}
