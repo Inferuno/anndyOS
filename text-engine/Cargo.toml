@@ -1,0 +1,7 @@
+[package]
+    name = "anndyos-text-engine"
+    version = "0.1.0"
+    edition = "2024"
+
+[dependencies]
+    anndyos-core = { path = "../core" }

@@ -4,6 +4,7 @@
     edition = "2024"
 
 [dependencies]
+    anndyos-text-engine = { path = "../text-engine" }
 
 [build-dependencies]
     toml.workspace = true

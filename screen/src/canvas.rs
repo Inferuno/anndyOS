@@ -12,6 +12,7 @@ use crate::{
     palettes,
     placements::{CAMPFIRE_WITHOUT_FLAME, FIELD, FLAME, GROUND, HOUSE, LAKE, SKY, TREE},
 };
+use anndyos_text_engine::formatter::{Character, Kind};
 
 const FLAMES: [&[[u8; 16]; 16]; 4] = [
     &ASSET_FLAME_FLAME01,
@@ -92,6 +93,8 @@ impl Canvas {
         self.draw_asset(&ASSET_TREE, palette, &TREE);
         self.draw_asset(&ASSET_HOUSE, palette, &HOUSE);
         self.draw_campfire(campfire_state, palette);
+
+        self.draw_line(&Character::format("theme DAWN"), [4, 64]);
     }
 
     /// gives you back the pixels of a canvas
@@ -166,15 +169,10 @@ impl Canvas {
         }
     }
 
-    /// draw a single letter to the canvas at your position in your color
-    pub fn draw_letter(&mut self, letter: &[u8; 12], pos: [i16; 2], color: u16) {
+    fn draw_letter(&mut self, letter: &[u8; 12], pos: [i16; 2], color: u16) {
         for (y, &row) in letter.iter().enumerate() {
             for x in 0..6 {
                 let bit = (row >> (7 - x)) & 1;
-
-                if bit == 0 {
-                    continue;
-                }
 
                 let draw_pixel: [i16; 2] = [pos[0] + x, pos[1] + y as i16];
 
@@ -182,8 +180,39 @@ impl Canvas {
                     continue;
                 }
 
-                self.pixels[draw_pixel[1] as usize][draw_pixel[0] as usize] = color;
+                let pixel = &mut self.pixels[draw_pixel[1] as usize][draw_pixel[0] as usize];
+
+                if bit == 1 {
+                    *pixel = color;
+                } else {
+                    *pixel = (*pixel >> 1) & 0x7BEF;
+                }
             }
+        }
+    }
+
+    fn draw_line(&mut self, line: &[Character; 53], pos: [i16; 2]) {
+        for (index, character) in line.iter().enumerate() {
+            let ch = character.code;
+
+            let color = match character.kind {
+                Kind::Handle => 0xAEBD,         // sky blue
+                Kind::Arrow => 0xFEAF,          // yellow
+                Kind::Command => 0x9751,        // green
+                Kind::UnknownCommand => 0xFCB0, // soft red
+                Kind::Flag => 0xD63E,           // lilac
+                Kind::Argument => 0xFFFF,       // white
+                Kind::Reply => 0xD6F9,          // dimmer white
+                Kind::Error => 0xFCB0,          // soft red
+                Kind::NoColor => 65535,
+                Kind::Empty => continue, // nothing here
+            };
+
+            self.draw_letter(
+                &FONT[(ch - 32) as usize],
+                [pos[0] + index as i16 * 6, pos[1]],
+                color,
+            );
         }
     }
 }
