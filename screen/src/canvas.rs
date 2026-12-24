@@ -5,8 +5,8 @@ use crate::{
     assets::{
         ASSET_CAMPFIRE_WITHOUT_FLAME, ASSET_CLOUD, ASSET_FIELD, ASSET_FLAME_FLAME01,
         ASSET_FLAME_FLAME02, ASSET_FLAME_FLAME03, ASSET_FLAME_FLAME04, ASSET_GLOW, ASSET_GROUND,
-        ASSET_HALO, ASSET_HOUSE, ASSET_LAKE, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN,
-        ASSET_TREE,
+        ASSET_HALO, ASSET_HOUSE, ASSET_LAKE_LAKE01, ASSET_LAKE_LAKE02, ASSET_LAKE_LAKE03,
+        ASSET_LAKE_LAKE04, ASSET_MOON, ASSET_SKY, ASSET_STREAKS, ASSET_SUN, ASSET_TREE,
     },
     font::FONT,
     palettes,
@@ -19,6 +19,13 @@ const FLAMES: [&[[u8; 16]; 16]; 4] = [
     &ASSET_FLAME_FLAME02,
     &ASSET_FLAME_FLAME03,
     &ASSET_FLAME_FLAME04,
+];
+
+const LAKES: [&[[u8; 124]; 48]; 4] = [
+    &ASSET_LAKE_LAKE01,
+    &ASSET_LAKE_LAKE02,
+    &ASSET_LAKE_LAKE03,
+    &ASSET_LAKE_LAKE04,
 ];
 
 // How far down the divider is at each x, repeated across the screen
@@ -63,6 +70,7 @@ impl Canvas {
         light: Light,
         drift: i16,
         campfire_state: Campfire,
+        lake_state: usize,
     ) {
         self.draw_asset(&ASSET_SKY, palette, &SKY);
 
@@ -92,7 +100,7 @@ impl Canvas {
         self.slide(&ASSET_CLOUD, palette, drift);
         self.draw_asset(&ASSET_GROUND, palette, &GROUND);
         self.draw_asset(&ASSET_FIELD, palette, &FIELD);
-        self.draw_asset(&ASSET_LAKE, palette, &LAKE);
+        self.draw_asset(LAKES[lake_state % LAKES.len()], palette, &LAKE);
         self.draw_asset(&ASSET_TREE, palette, &TREE);
         self.draw_asset(&ASSET_HOUSE, palette, &HOUSE);
         self.draw_campfire(campfire_state, palette);
@@ -258,7 +266,11 @@ impl Canvas {
             for row in (y + 1)..240 {
                 let pixel = &mut self.pixels[row][x];
 
-                *pixel -= ((*pixel >> 2) & 0x39E7) + ((*pixel >> 3) & 0x18E3);
+                let red = ((*pixel >> 11) * 11 + 8) / 16;
+                let green = (((*pixel >> 5) & 0b111111) * 11 + 8) / 16;
+                let blue = ((*pixel & 0b11111) * 11 + 8) / 16;
+
+                *pixel = (red << 11) | (green << 5) | blue;
             }
         }
     }

@@ -19,6 +19,7 @@ fn main() {
         Light::Sun,
         650,
         Campfire::Unlit,
+        3,
     );
 
     let mut grid = Grid::new();
