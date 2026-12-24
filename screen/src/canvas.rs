@@ -21,6 +21,9 @@ const FLAMES: [&[[u8; 16]; 16]; 4] = [
     &ASSET_FLAME_FLAME04,
 ];
 
+// How far down the divider is at each x, repeated across the screen
+const DIVIDER: [usize; 8] = [1, 2, 2, 2, 1, 0, 0, 0];
+
 /// The state of the campfire
 pub enum Campfire {
     /// No campfire
@@ -93,6 +96,8 @@ impl Canvas {
         self.draw_asset(&ASSET_TREE, palette, &TREE);
         self.draw_asset(&ASSET_HOUSE, palette, &HOUSE);
         self.draw_campfire(campfire_state, palette);
+
+        self.draw_curtain(palette);
     }
 
     /// gives you back the pixels of a canvas
@@ -238,6 +243,22 @@ impl Canvas {
                 let pixel = &mut self.pixels[y][x];
 
                 *pixel = (*pixel >> 1) & 0x7BEF;
+            }
+        }
+    }
+
+    fn draw_curtain(&mut self, palette: &[u16; 40]) {
+        let color = to_color(30, palette);
+
+        for x in 0..320 {
+            let y = 59 + DIVIDER[x % DIVIDER.len()];
+
+            self.pixels[y][x] = color;
+
+            for row in (y + 1)..240 {
+                let pixel = &mut self.pixels[row][x];
+
+                *pixel -= ((*pixel >> 2) & 0x39E7) + ((*pixel >> 3) & 0x18E3);
             }
         }
     }

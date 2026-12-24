@@ -17,15 +17,12 @@ Use `help --flags` to list all available flags.
 
 [help]
     help = """
-Usage:
-  help [<command>] [flags]
-
+Usage: help [<command>] [flags]
 Shows all commands, or details on one command.
 
 Args:
   <command> - A command you want information on
   [flags] - Options to modify the output
-
 Examples:
   help
   help PIN
@@ -38,19 +35,15 @@ Available flags:
   -f, --flags       Lists all available flags
 """
 
-
 [pin]
     help = """
-Usage:
-  pin GP<pin> <state> [flags]
-
+Usage: pin GP<pin> <state> [flags]
 Sets the output state of a specific GPIO pin.
 
 Args:
   <pin> - The GPIO pin number to control
   <state> - The desired pin state: HIGH | LOW
   [flags] - Options to modify the output
-
 Examples:
   pin GP14 HIGH
   pin GP2 LOW
@@ -65,14 +58,12 @@ Available flags:
 
 [theme]
     help = """
-Usage:
-  theme <theme> [flags]
-
+Usage: theme <theme> [flags]
 Changes the theme of the banner and terminal.
+
 Args:
   <theme> - The theme to switch to
   [flags] - Options to modify the output
-
 Examples:
   theme DYNAMIC
   theme -o
@@ -87,20 +78,14 @@ Available flags:
 
     options.banner_on = """
 Available theme options:
-  NIGHT     The default. The dead of night, with
-            near-black colors and subtle blue
-            undertones.
-  DAWN      The first light before sunrise, with
-            soft gray tones.
-  SUNRISE   The sun rising over the horizon, with
-            warm colors against deep blues.
-  DAY       Full daylight, with bright skies and
-            rich, vibrant colors.
-  SUNSET    The sun going down, with rich reds
-            and deep orange tones.
-  DUSK      The blue hour after sunset, with deep
-            blue tones.
-  DYNAMIC   Tracks time, weather, and moon phase.
+  NIGHT     The default, near-black and blue
+  DAWN      First light, with soft gray tones
+  SUNRISE   Warm colors against deep blues
+  DAY       Bright skies and vibrant colors
+  SUNSET    Rich reds and deep oranges
+  DUSK      The blue hour after sunset
+
+  DYNAMIC   Tracks time, weather, and moon phase
 """
 
     options.banner_off = """
@@ -111,14 +96,11 @@ Available theme options:
 
 [temp]
     help = """
-Usage:
-  temp [flags]
-
+Usage: temp [flags]
 Reads the temperature of the chip.
 
 Args:
   [flags] - Options to modify the output
-
 Examples:
   temp
   temp --help
@@ -132,14 +114,11 @@ Available flags:
 
 [credits]
     help = """
-Usage:
-  credits [flags]
-
+Usage: credits [flags]
 Shows the credits of this OS.
 
 Args:
   [flags] - Options to modify the output
-
 Examples:
   credits
   credits -s
@@ -152,17 +131,13 @@ Available flags:
   -s, --screenshot  Shows a screenshot-ready page
 """
 
-
 [banner]
     help = """
-Usage:
-  banner [flags]
-
+Usage: banner [flags]
 Toggles the banner and asks which theme to use.
 
 Args:
   [flags] - Options to modify the output
-
 Examples:
   banner
   banner --skip
