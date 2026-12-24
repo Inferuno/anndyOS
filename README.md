@@ -4,7 +4,7 @@ A cozy terminal operating system built for a Raspberry Pi Pico 2 W
 ![The anndyOS screen going through a day](assets/banner_showcase.gif)
 *Banner scene by KIRI ([VGen](https://vgen.co/pixelartkiri))*
 
-**Status:** building the core
+**Status:** building the firmware
 
 ## Why?
 I wanted to have an isolated device I can completely control,
