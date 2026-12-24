@@ -105,7 +105,7 @@ impl Canvas {
         self.darken(lines);
 
         for (y, line) in lines.iter().enumerate() {
-            self.draw_line(line, [7, (y * 14 + 60) as i16]);
+            self.draw_line(line, [7, (y * 13 + 67) as i16]);
         }
     }
 
@@ -224,7 +224,7 @@ impl Canvas {
     }
 
     fn darken(&mut self, lines: &[[Character; 51]; 13]) {
-        for y in 58..240 {
+        for y in 65..235 {
             for x in 5..313 {
                 let near_text = has_char(lines, x - 2, y - 2)
                     || has_char(lines, x + 2, y - 2)
@@ -244,16 +244,16 @@ impl Canvas {
 }
 
 fn has_char(lines: &[[Character; 51]; 13], x: usize, y: usize) -> bool {
-    if !(7..313).contains(&x) || !(60..240).contains(&y) {
+    if !(7..313).contains(&x) || !(67..236).contains(&y) {
         return false;
     }
 
-    if (y - 60) % 14 >= 10 {
+    if (y - 67) % 13 >= 10 {
         return false;
     }
 
     let column = (x - 7) / 6;
-    let line = (y - 60) / 14;
+    let line = (y - 67) / 13;
 
     lines[line][column].kind != Kind::Empty
 }

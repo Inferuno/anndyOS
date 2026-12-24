@@ -49,6 +49,9 @@ impl Grid {
 
     /// Adds a single character to the grid
     pub fn add_character(&mut self, character_code: u8) {
+        if self.input_length >= self.input.len() {
+            return;
+        }
         self.input[self.input_length] = character_code;
 
         self.input_length += 1;
@@ -57,8 +60,6 @@ impl Grid {
             .expect("input should be normal text");
 
         self.lines[self.used_lines] = Character::format(text, HEADER, None);
-
-        // TODO: 40th letter creates a new line
     }
 
     /// Removes a single character to the grid
@@ -79,10 +80,16 @@ impl Grid {
     }
 
     fn new_line(&mut self) {
-        self.used_lines += 1;
+        if self.used_lines == 12 {
+            for line in 0..12 {
+                self.lines[line] = self.lines[line + 1];
+            }
+            self.lines[12] = Character::format("", b"", None);
+        } else {
+            self.used_lines += 1;
+        }
+
         self.input = [0u8; 38];
         self.input_length = 0;
-
-        // TODO: scroll everything up when all lines are used
     }
 }
