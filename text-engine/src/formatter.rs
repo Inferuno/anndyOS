@@ -37,12 +37,12 @@ pub struct Character {
 }
 
 impl Character {
-    /// Takes an input and turns it into 52 characters
-    pub fn format(input: &str, header: &[u8], forced_kind: Option<Kind>) -> [Self; 52] {
+    /// Takes an input and turns it into 51 characters
+    pub fn format(input: &str, header: &[u8], forced_kind: Option<Kind>) -> [Self; 51] {
         let mut characters = [Self {
             code: 0,
             kind: Kind::Empty,
-        }; 52];
+        }; 51];
 
         let mut spot = header.len();
 
@@ -64,7 +64,7 @@ impl Character {
             let kind = if forced_kind == None {
                 if word.starts_with('-') {
                     Kind::Flag
-                } else if idx == 1 {
+                } else if idx == 0 {
                     if Command::parse(word) == Err(Error::UnknownCommand) {
                         Kind::UnknownCommand
                     } else {

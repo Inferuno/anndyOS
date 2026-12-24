@@ -101,9 +101,11 @@ impl Canvas {
     }
 
     /// Draws all text onto the screen
-    pub fn draw_text(&mut self, lines: &[[Character; 52]; 15]) {
+    pub fn draw_text(&mut self, lines: &[[Character; 51]; 13]) {
+        self.darken(lines);
+
         for (y, line) in lines.iter().enumerate() {
-            self.draw_line(line, [4, (y * 12 + 60) as i16]);
+            self.draw_line(line, [7, (y * 14 + 60) as i16]);
         }
     }
 
@@ -179,6 +181,10 @@ impl Canvas {
             for x in 0..6 {
                 let bit = (row >> (7 - x)) & 1;
 
+                if bit == 0 {
+                    continue;
+                }
+
                 let draw_pixel: [i16; 2] = [pos[0] + x, pos[1] + y as i16];
 
                 if !(0..320).contains(&draw_pixel[0]) || !(0..240).contains(&draw_pixel[1]) {
@@ -187,16 +193,12 @@ impl Canvas {
 
                 let pixel = &mut self.pixels[draw_pixel[1] as usize][draw_pixel[0] as usize];
 
-                if bit == 1 {
-                    *pixel = color;
-                } else {
-                    *pixel = (*pixel >> 1) & 0x7BEF;
-                }
+                *pixel = color;
             }
         }
     }
 
-    fn draw_line(&mut self, line: &[Character; 52], pos: [i16; 2]) {
+    fn draw_line(&mut self, line: &[Character; 51], pos: [i16; 2]) {
         for (index, character) in line.iter().enumerate() {
             let ch = character.code;
 
@@ -220,4 +222,38 @@ impl Canvas {
             );
         }
     }
+
+    fn darken(&mut self, lines: &[[Character; 51]; 13]) {
+        for y in 58..240 {
+            for x in 5..313 {
+                let near_text = has_char(lines, x - 2, y - 2)
+                    || has_char(lines, x + 2, y - 2)
+                    || has_char(lines, x - 2, y + 2)
+                    || has_char(lines, x + 2, y + 2);
+
+                if !near_text {
+                    continue;
+                }
+
+                let pixel = &mut self.pixels[y][x];
+
+                *pixel = (*pixel >> 1) & 0x7BEF;
+            }
+        }
+    }
+}
+
+fn has_char(lines: &[[Character; 51]; 13], x: usize, y: usize) -> bool {
+    if !(7..313).contains(&x) || !(60..240).contains(&y) {
+        return false;
+    }
+
+    if (y - 60) % 14 >= 10 {
+        return false;
+    }
+
+    let column = (x - 7) / 6;
+    let line = (y - 60) / 14;
+
+    lines[line][column].kind != Kind::Empty
 }

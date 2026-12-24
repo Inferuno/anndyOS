@@ -5,12 +5,12 @@ use crate::formatter::{Character, Kind};
 /// What every line starts with: the handle and arrow
 pub const HEADER: &[u8] = b"@inferuno \x7F\x80 ";
 
-/// A 15 line grid of 52 characters
+/// A 13 line grid of 51 characters
 pub struct Grid {
-    lines: [[Character; 52]; 15],
+    lines: [[Character; 51]; 13],
     used_lines: usize,
 
-    input: [u8; 39],
+    input: [u8; 38],
     input_length: usize,
 }
 
@@ -21,10 +21,10 @@ impl Grid {
             lines: [[Character {
                 code: 0,
                 kind: Kind::Empty,
-            }; 52]; 15],
+            }; 51]; 13],
             used_lines: 0,
 
-            input: [0u8; 39],
+            input: [0u8; 38],
             input_length: 0,
         };
 
@@ -35,7 +35,7 @@ impl Grid {
     }
 
     /// Returns every line as individual Characters in a 2d array
-    pub fn read_lines(&self) -> &[[Character; 52]; 15] {
+    pub fn read_lines(&self) -> &[[Character; 51]; 13] {
         &self.lines
     }
 
@@ -70,7 +70,7 @@ impl Grid {
 
     fn new_line(&mut self) {
         self.used_lines += 1;
-        self.input = [0u8; 39];
+        self.input = [0u8; 38];
         self.input_length = 0;
 
         // TODO: scroll everything up when all lines are used

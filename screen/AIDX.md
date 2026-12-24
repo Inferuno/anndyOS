@@ -20,7 +20,7 @@ each row has as many bytes as there is width.
 
 Palette number 0 will always be transparent.
 
-There is no converter or tool to write these yourself, they are done manually.
+There is no converter or tool to write these via a machine.
 
 ## Example
 
