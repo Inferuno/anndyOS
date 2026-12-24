@@ -1,3 +1,4 @@
+use anndyos_core::command::help;
 use anndyos_screen::canvas::{Campfire, Canvas, Light};
 use anndyos_screen::palettes;
 use anndyos_text_engine::grid::Grid;
@@ -37,9 +38,14 @@ fn main() {
     }
 
     grid.reply("This is only display");
+
     grid.new_prompt();
-    grid.reply("pin       Sets a pin\ntheme     Changes the theme");
-    grid.reply("this reply is much too long to fit on one line of the screen");
+    for code in b"help" {
+        grid.add_character(*code);
+    }
+
+    grid.reply(help::HELP_GENERIC);
+    grid.new_prompt();
 
     canvas.draw_text(grid.read_lines());
 

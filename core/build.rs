@@ -4,6 +4,10 @@ const HELP_PATH: &str = "../res/help.toml";
 const CREDITS_PATH: &str = "../res/credits.toml";
 
 fn main() {
+    println!("cargo::rerun-if-changed=build.rs");
+    println!("cargo::rerun-if-changed={HELP_PATH}");
+    println!("cargo::rerun-if-changed={CREDITS_PATH}");
+
     // --------- help.toml --------- //
 
     let helps = std::fs::read_to_string(HELP_PATH).expect("couldn't read the file");

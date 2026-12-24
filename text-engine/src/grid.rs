@@ -45,8 +45,7 @@ impl Grid {
         for line in reply_text.lines() {
             self.new_line();
 
-            self.lines[self.used_lines] =
-                Character::format(line, b"\0\0\0\0\0\0", Some(Kind::Reply));
+            self.lines[self.used_lines] = Character::format(line, b"\0\0", Some(Kind::Reply));
         }
     }
 
