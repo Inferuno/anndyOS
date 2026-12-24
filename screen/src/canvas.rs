@@ -93,13 +93,18 @@ impl Canvas {
         self.draw_asset(&ASSET_TREE, palette, &TREE);
         self.draw_asset(&ASSET_HOUSE, palette, &HOUSE);
         self.draw_campfire(campfire_state, palette);
-
-        self.draw_line(&Character::format("theme DAWN"), [4, 64]);
     }
 
     /// gives you back the pixels of a canvas
     pub fn pixels(&self) -> &[[u16; 320]; 240] {
         &self.pixels
+    }
+
+    /// Draws all text onto the screen
+    pub fn draw_text(&mut self, lines: &[[Character; 52]; 15]) {
+        for (y, line) in lines.iter().enumerate() {
+            self.draw_line(line, [4, (y * 12 + 60) as i16]);
+        }
     }
 
     fn draw_asset<const W: usize, const H: usize>(
@@ -191,7 +196,7 @@ impl Canvas {
         }
     }
 
-    fn draw_line(&mut self, line: &[Character; 53], pos: [i16; 2]) {
+    fn draw_line(&mut self, line: &[Character; 52], pos: [i16; 2]) {
         for (index, character) in line.iter().enumerate() {
             let ch = character.code;
 
@@ -204,7 +209,7 @@ impl Canvas {
                 Kind::Argument => 0xFFFF,       // white
                 Kind::Reply => 0xD6F9,          // dimmer white
                 Kind::Error => 0xFCB0,          // soft red
-                Kind::NoColor => 65535,
+                Kind::NoColor => 65525,
                 Kind::Empty => continue, // nothing here
             };
 

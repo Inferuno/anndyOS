@@ -1,5 +1,6 @@
 use anndyos_screen::canvas::{Campfire, Canvas, Light};
 use anndyos_screen::palettes;
+use anndyos_text_engine::grid::Grid;
 
 fn to_rgb888(color: u16) -> [u8; 3] {
     let red = color >> 11;
@@ -18,6 +19,17 @@ fn main() {
         650,
         Campfire::Unlit,
     );
+
+    let mut grid = Grid::new();
+
+    grid.new_prompt();
+    for code in b"temp" {
+        grid.add_character(*code);
+    }
+    grid.reply("chip temp: 24.3 C");
+    grid.new_prompt();
+
+    canvas.draw_text(grid.read_lines());
 
     let pixels = canvas.pixels();
 

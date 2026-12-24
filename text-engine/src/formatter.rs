@@ -1,10 +1,9 @@
-//!
+//! A single spot on the line: it's character code and the kind it is
 
-use crate::grid::HEADER;
 use anndyos_core::{command::Command, error::Error};
 
 /// The possibilities of a word
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 pub enum Kind {
     /// The username of the user
     Handle,
@@ -20,7 +19,7 @@ pub enum Kind {
     Argument,
     /// A reply to a command
     Reply,
-    /// An error of a command/prompt
+    /// An error of a command/prompt/reply
     Error,
     /// An empty type, like a space or empty character
     NoColor,
@@ -29,7 +28,7 @@ pub enum Kind {
 }
 
 /// Each individual character, contatining its type and ch code
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 pub struct Character {
     /// character code
     pub code: u8,
@@ -38,26 +37,44 @@ pub struct Character {
 }
 
 impl Character {
-    /// Takes an input and turns it into 53 characters
-    pub fn format(input: &str) -> [Self; 53] {
+    /// Takes an input and turns it into 52 characters
+    pub fn format(input: &str, header: &[u8], forced_kind: Option<Kind>) -> [Self; 52] {
         let mut characters = [Self {
             code: 0,
             kind: Kind::Empty,
-        }; 53];
+        }; 52];
 
-        let mut spot = HEADER.len();
+        let mut spot = header.len();
+
+        for (idx, &code) in header.iter().enumerate() {
+            if code == 0 {
+                continue;
+            }
+
+            let kind = if code >= 127 {
+                Kind::Arrow
+            } else {
+                Kind::Handle
+            };
+
+            characters[idx] = Self { code, kind };
+        }
 
         for (idx, word) in input.split_whitespace().enumerate() {
-            let kind = if word.starts_with('-') {
-                Kind::Flag
-            } else if idx == 1 {
-                if Command::parse(word) == Err(Error::UnknownCommand) {
-                    Kind::UnknownCommand
+            let kind = if forced_kind == None {
+                if word.starts_with('-') {
+                    Kind::Flag
+                } else if idx == 1 {
+                    if Command::parse(word) == Err(Error::UnknownCommand) {
+                        Kind::UnknownCommand
+                    } else {
+                        Kind::Command
+                    }
                 } else {
-                    Kind::Command
+                    Kind::Argument
                 }
             } else {
-                Kind::Argument
+                forced_kind.expect("unknown kind")
             };
 
             if idx > 0 {
