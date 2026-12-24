@@ -61,6 +61,16 @@ impl Grid {
         // TODO: 40th letter creates a new line
     }
 
+    /// Removes a single character to the grid
+    pub fn remove_character(&mut self) {
+        self.input_length -= 1;
+
+        let text = core::str::from_utf8(&self.input[..self.input_length])
+            .expect("input should be normal text");
+
+        self.lines[self.used_lines] = Character::format(text, HEADER, None);
+    }
+
     /// Creates a new, empty line with a header
     pub fn new_prompt(&mut self) {
         self.new_line();
