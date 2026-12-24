@@ -42,10 +42,12 @@ impl Grid {
 
     /// Replies with your input
     pub fn reply(&mut self, reply_text: &str) {
-        self.new_line();
+        for line in reply_text.lines() {
+            self.new_line();
 
-        self.lines[self.used_lines] =
-            Character::format(reply_text, b"\0\0\0\0\0\0", Some(Kind::Reply));
+            self.lines[self.used_lines] =
+                Character::format(line, b"\0\0\0\0\0\0", Some(Kind::Reply));
+        }
     }
 
     /// Adds a single character to the grid

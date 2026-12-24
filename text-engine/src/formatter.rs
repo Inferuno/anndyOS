@@ -60,6 +60,19 @@ impl Character {
             characters[idx] = Self { code, kind };
         }
 
+        if let Some(kind) = forced_kind {
+            for code in input.bytes() {
+                if spot >= characters.len() {
+                    break;
+                }
+
+                characters[spot] = Self { code, kind };
+                spot += 1;
+            }
+
+            return characters;
+        }
+
         for (idx, word) in input.split_whitespace().enumerate() {
             let kind = if forced_kind == None {
                 if word.starts_with('-') {

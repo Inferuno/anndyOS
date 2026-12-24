@@ -38,6 +38,8 @@ fn main() {
 
     grid.reply("This is only display");
     grid.new_prompt();
+    grid.reply("pin       Sets a pin\ntheme     Changes the theme");
+    grid.reply("this reply is much too long to fit on one line of the screen");
 
     canvas.draw_text(grid.read_lines());
 
