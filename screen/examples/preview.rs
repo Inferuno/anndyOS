@@ -30,6 +30,13 @@ fn main() {
     println!("{:?}", grid.parse_input());
 
     grid.reply("chip temp: 24.3 C");
+
+    grid.new_prompt();
+    for code in b"explination" {
+        grid.add_character(*code);
+    }
+
+    grid.reply("This is only display");
     grid.new_prompt();
 
     canvas.draw_text(grid.read_lines());

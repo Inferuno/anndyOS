@@ -1,0 +1,32 @@
+[package]
+    name = "anndyos-firmware"
+    version = "0.1.0"
+    edition = "2024"
+
+[[bin]]
+    name = "anndyos-firmware"
+    test = false
+    bench = false
+
+[dependencies]
+    # the Pico's hardware
+    embassy-executor = "0.10"
+    embassy-rp = { version = "0.10", features = [
+        "rp235xa",
+        "time-driver",
+        "critical-section-impl",
+        "executor-thread",
+    ] }
+    embassy-time = "0.5"
+
+    # starting up
+    cortex-m-rt = "0.7"
+
+    # messages and crashes
+    defmt = "1"
+    defmt-rtt = "1"
+    panic-probe = { version = "1", features = ["print-defmt"] }
+
+[profile.release]
+    debug = 2
+    opt-level = "s"

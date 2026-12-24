@@ -11,3 +11,4 @@
 
 [dev-dependencies]
     toml.workspace = true
+    anndyos-core = { path = "../core" }

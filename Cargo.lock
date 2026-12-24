@@ -13,6 +13,7 @@ dependencies = [
 name = "anndyos-screen"
 version = "0.1.0"
 dependencies = [
+ "anndyos-core",
  "anndyos-text-engine",
  "toml",
 ]
