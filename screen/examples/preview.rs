@@ -26,16 +26,11 @@ fn main() {
     for code in b"temp" {
         grid.add_character(*code);
     }
+
+    println!("{:?}", grid.parse_input());
+
     grid.reply("chip temp: 24.3 C");
     grid.new_prompt();
-
-    for number in 1..=20 {
-        grid.new_prompt();
-
-        for code in format!("temp {number}").bytes() {
-            grid.add_character(code);
-        }
-    }
 
     canvas.draw_text(grid.read_lines());
 

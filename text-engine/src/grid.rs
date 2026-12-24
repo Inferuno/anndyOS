@@ -1,6 +1,7 @@
 //! Every line on the screen under the banner, and the line being typed
 
 use crate::formatter::{Character, Kind};
+use anndyos_core::{command::Command, error::Error};
 
 /// What every line starts with: the handle and arrow
 pub const HEADER: &[u8] = b"@inferuno \x7F\x80 ";
@@ -64,6 +65,10 @@ impl Grid {
 
     /// Removes a single character to the grid
     pub fn remove_character(&mut self) {
+        if self.input_length == 0 {
+            return;
+        }
+
         self.input_length -= 1;
 
         let text = core::str::from_utf8(&self.input[..self.input_length])
@@ -77,6 +82,14 @@ impl Grid {
         self.new_line();
 
         self.lines[self.used_lines] = Character::format("", HEADER, None);
+    }
+
+    /// Creates a new line with the header and returns the parsed command
+    pub fn parse_input(&mut self) -> Result<Command, Error> {
+        let text = core::str::from_utf8(&self.input[..self.input_length])
+            .expect("input should be normal text");
+
+        Command::parse(text)
     }
 
     fn new_line(&mut self) {
