@@ -5,12 +5,12 @@ use anndyos_screen::{
     canvas::{Campfire, Canvas, Light},
     palettes,
 };
-use defmt::info;
+
 use defmt_rtt as _;
 use embassy_executor::Spawner;
 use embassy_rp::gpio::{Level, Output};
 use embassy_rp::spi::{Config, Spi};
-use embassy_time::{Delay, Timer};
+use embassy_time::Delay;
 use embedded_graphics_core::{
     draw_target::DrawTarget,
     pixelcolor::{Rgb565, RgbColor, raw::RawU16},
@@ -102,22 +102,29 @@ async fn main(_spawner: Spawner) {
     display.clear(Rgb565::RED).expect("couldn't draw");
 
     let mut canvas = Canvas::new();
-    canvas.draw(
-        &palettes::SUNRISE,
-        [40, 28],
-        Light::Sun,
-        650,
-        Campfire::Unlit,
-        3,
-    );
 
-    let colors = canvas
-        .pixels()
-        .iter()
-        .flatten()
-        .map(|&color| Rgb565::from(RawU16::new(warm(color))));
+    let mut frame: usize = 0;
 
-    display
-        .set_pixels(0, 0, 319, 239, colors)
-        .expect("couldn't draw");
+    loop {
+        canvas.draw(
+            &palettes::SUNRISE,
+            [40, 28],
+            Light::Sun,
+            (frame / 3) as i16,
+            Campfire::Lit(frame / 4),
+            frame / 8,
+        );
+
+        let colors = canvas
+            .pixels()
+            .iter()
+            .flatten()
+            .map(|&color| Rgb565::from(RawU16::new(warm(color))));
+
+        display
+            .set_pixels(0, 0, 319, 239, colors)
+            .expect("couldn't draw");
+
+        frame += 1;
+    }
 }
