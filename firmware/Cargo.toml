@@ -27,6 +27,11 @@
     defmt-rtt = "1"
     panic-probe = { version = "1", features = ["print-defmt"] }
 
+    # the screen
+    mipidsi = "0.10"
+    embedded-hal-bus = "0.3"
+    embedded-graphics-core = "0.4"
+
 [profile.release]
     debug = 2
     opt-level = "s"
