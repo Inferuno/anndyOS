@@ -5,6 +5,7 @@ use anndyos_screen::{
     canvas::{Campfire, Canvas, Light},
     palettes,
 };
+use anndyos_text_engine::grid::Grid;
 
 use defmt_rtt as _;
 use embassy_executor::Spawner;
@@ -105,6 +106,17 @@ async fn main(_spawner: Spawner) {
 
     let mut frame: usize = 0;
 
+    let mut grid = Grid::new();
+
+    grid.new_prompt();
+    for code in b"temp" {
+        grid.add_character(*code);
+    }
+
+    grid.reply("chip temp: 24.3 C");
+
+    grid.new_prompt();
+
     loop {
         canvas.draw(
             &palettes::SUNRISE,
@@ -114,6 +126,8 @@ async fn main(_spawner: Spawner) {
             Campfire::Lit(frame / 4),
             frame / 8,
         );
+
+        canvas.draw_text(grid.read_lines());
 
         let colors = canvas
             .pixels()

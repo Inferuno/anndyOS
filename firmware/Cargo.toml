@@ -33,6 +33,7 @@
     embedded-graphics-core = "0.4"
 
     anndyos-screen = { path = "../screen" }
+    anndyos-text-engine = { path = "../text-engine" }
 
 [profile.release]
     debug = 2

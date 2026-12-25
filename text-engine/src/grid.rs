@@ -4,14 +4,14 @@ use crate::formatter::{Character, Kind};
 use anndyos_core::{command::Command, error::Error};
 
 /// What every line starts with: the handle and arrow
-pub const HEADER: &[u8] = b"@inferuno \x7F\x80 ";
+pub const HEADER: &[u8] = b"inferuno@anndyOS \x7F\x80 ";
 
 /// A 13 line grid of 51 characters
 pub struct Grid {
     lines: [[Character; 51]; 13],
     used_lines: usize,
 
-    input: [u8; 38],
+    input: [u8; 31],
     input_length: usize,
 }
 
@@ -25,7 +25,7 @@ impl Grid {
             }; 51]; 13],
             used_lines: 0,
 
-            input: [0u8; 38],
+            input: [0u8; 31],
             input_length: 0,
         };
 
@@ -103,7 +103,7 @@ impl Grid {
             self.used_lines += 1;
         }
 
-        self.input = [0u8; 38];
+        self.input = [0u8; 31];
         self.input_length = 0;
     }
 }
