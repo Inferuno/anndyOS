@@ -32,6 +32,11 @@
     embedded-hal-bus = "0.3"
     embedded-graphics-core = "0.4"
 
+    anndyos-screen = { path = "../screen" }
+
 [profile.release]
     debug = 2
     opt-level = "s"
+
+[profile.dev]
+    opt-level = 2

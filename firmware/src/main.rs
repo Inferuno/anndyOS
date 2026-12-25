@@ -1,6 +1,10 @@
 #![no_std]
 #![no_main]
 
+use anndyos_screen::{
+    canvas::{Campfire, Canvas, Light},
+    palettes,
+};
 use defmt::info;
 use defmt_rtt as _;
 use embassy_executor::Spawner;
@@ -9,16 +13,55 @@ use embassy_rp::spi::{Config, Spi};
 use embassy_time::{Delay, Timer};
 use embedded_graphics_core::{
     draw_target::DrawTarget,
-    pixelcolor::{Rgb565, RgbColor},
+    pixelcolor::{Rgb565, RgbColor, raw::RawU16},
 };
 use embedded_hal_bus::spi::ExclusiveDevice;
 use mipidsi::interface::SpiInterface;
 use mipidsi::{
     Builder,
+    dcs::InterfaceExt,
     models::ST7789,
     options::{ColorInversion, Orientation, Rotation},
 };
 use panic_probe as _;
+
+/// Waveshare's own settings for this screen
+const SCREEN_SETTINGS: [(u8, &[u8]); 12] = [
+    (0xB2, &[0x0C, 0x0C, 0x00, 0x33, 0x33]),
+    (0xB7, &[0x35]),
+    (0xBB, &[0x28]),
+    (0xC0, &[0x2C]),
+    (0xC2, &[0x01]),
+    (0xC3, &[0x0B]),
+    (0xC4, &[0x20]),
+    (0xC6, &[0x0F]),
+    (0xD0, &[0xA4, 0xA1]),
+    (
+        0xE0,
+        &[
+            0xD0, 0x01, 0x08, 0x0F, 0x11, 0x2A, 0x36, 0x55, 0x44, 0x3A, 0x0B, 0x06, 0x11, 0x20,
+        ],
+    ),
+    (
+        0xE1,
+        &[
+            0xD0, 0x02, 0x07, 0x0A, 0x0B, 0x18, 0x34, 0x43, 0x4A, 0x2B, 0x1B, 0x1C, 0x22, 0x1F,
+        ],
+    ),
+    (0x55, &[0x80]),
+];
+
+fn warm(color: u16) -> u16 {
+    let red = color >> 11;
+    let green = (color >> 5) & 0b111111;
+    let blue = color & 0b11111;
+
+    let red = red + (red * (31 - red) + 45) / 90;
+    let green = ((green * (green + 60) + 50) / 100).min(green);
+    let blue = ((blue * (blue + 10) + 19) / 39).min(31);
+
+    (red << 11) | (green << 5) | blue
+}
 
 #[embassy_executor::main(
     executor = "embassy_rp::executor::Executor",
@@ -49,10 +92,32 @@ async fn main(_spawner: Spawner) {
         .init(&mut Delay)
         .expect("couldn't start the screen");
 
+    for (command, values) in SCREEN_SETTINGS {
+        // SAFETY: none of these touch anything the crate keeps track of
+        unsafe { display.dcs() }
+            .write_raw(command, values)
+            .expect("couldn't set up the colors");
+    }
+
     display.clear(Rgb565::RED).expect("couldn't draw");
 
-    loop {
-        info!("running");
-        Timer::after_secs(1).await;
-    }
+    let mut canvas = Canvas::new();
+    canvas.draw(
+        &palettes::SUNRISE,
+        [40, 28],
+        Light::Sun,
+        650,
+        Campfire::Unlit,
+        3,
+    );
+
+    let colors = canvas
+        .pixels()
+        .iter()
+        .flatten()
+        .map(|&color| Rgb565::from(RawU16::new(warm(color))));
+
+    display
+        .set_pixels(0, 0, 319, 239, colors)
+        .expect("couldn't draw");
 }
