@@ -1,3 +1,4 @@
 /target
 /screen/examples/anim.rs
 /firmware/target/
+.DS_Store
