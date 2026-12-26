@@ -1,7 +1,7 @@
 //! Run what's typed, and replies to it
 
 use anndyos_core::{
-    command::{Command, help},
+    command::{Command, credits, help},
     error::Error,
 };
 use anndyos_text_engine::grid::Grid;
@@ -47,6 +47,10 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer) {
 
             grid.reply(&text);
         }
+
+        // credits
+        Ok(Command::ShowCredits) => grid.reply(credits::CREDITS_GENERIC),
+
         Ok(_) => grid.reply("not ready yet"),
         Err(_) => grid.reply("unknown command"),
     }
