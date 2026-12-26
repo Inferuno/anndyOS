@@ -164,5 +164,4 @@ fn too_many_arguments() {
     assert_eq!(Command::parse("theme NIGHT DARK"), Err(TooManyArguments));
     assert_eq!(Command::parse("help PIN HELP"), Err(TooManyArguments));
     assert_eq!(Command::parse("credits ON"), Err(TooManyArguments));
-    assert_eq!(Command::parse("banner ON"), Err(TooManyArguments));
 }

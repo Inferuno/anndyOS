@@ -1,7 +1,7 @@
 //! Run what's typed, and replies to it
 
 use anndyos_core::{
-    command::{Command, credits, help},
+    command::{Command, credits, help, theme::Theme},
     error::Error,
 };
 use anndyos_text_engine::grid::Grid;
@@ -28,7 +28,7 @@ fn help_text(topic: help::Topic) -> &'static str {
     "this command doesn't have any help yet"
 }
 
-pub fn run(grid: &mut Grid, thermometer: &mut Thermometer) {
+pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
     match grid.parse_input() {
         // help
         Ok(Command::ShowHelp(None)) => grid.reply(help::HELP_GENERIC),
@@ -49,6 +49,9 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer) {
 
         // credits
         Ok(Command::ShowCredits) => grid.reply(credits::CREDITS_GENERIC),
+
+        // theme
+        Ok(Command::SetTheme(new_theme)) => *theme = new_theme,
 
         //
         Ok(_) => grid.reply("not ready yet"),

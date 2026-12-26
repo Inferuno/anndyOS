@@ -1,6 +1,7 @@
 #![no_std]
 #![no_main]
 
+use anndyos_core::command::theme::Theme;
 use anndyos_screen::{
     canvas::{Campfire, Canvas, Light},
     palettes,
@@ -119,22 +120,32 @@ async fn main(_spawner: Spawner) {
     let keys = usb::Keys::new();
 
     let mut thermometer = Thermometer::new(pico.ADC, pico.ADC_TEMP_SENSOR);
+    let mut theme: Theme = Theme::Night;
 
     let draw = async {
         loop {
             while let Ok(letter) = keys.try_receive() {
                 match letter {
                     127 => grid.remove_character(),
-                    13 => commands::run(&mut grid, &mut thermometer),
+                    13 => commands::run(&mut grid, &mut thermometer, &mut theme),
                     (32..=126) => grid.add_character(letter),
                     _ => {}
                 }
             }
 
+            let (palette, spot, light) = match theme {
+                Theme::Sunrise => (&palettes::SUNRISE, [40, 28], Light::Sun),
+                Theme::Day | Theme::Dynamic => (&palettes::DAY, [130, 16], Light::Sun),
+                Theme::Sunset => (&palettes::SUNSET, [286, 28], Light::Sun),
+                Theme::Dusk => (&palettes::DUSK, [40, 28], Light::Moon),
+                Theme::Night => (&palettes::NIGHT, [130, 16], Light::Moon),
+                Theme::Dawn => (&palettes::DAWN, [286, 28], Light::Moon),
+            };
+
             canvas.draw(
-                &palettes::SUNRISE,
-                [40, 28],
-                Light::Sun,
+                palette,
+                spot,
+                light,
                 (frame / 3) as i16,
                 Campfire::Lit(frame / 4),
                 frame / 8,
