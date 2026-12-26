@@ -216,16 +216,16 @@ impl Canvas {
             let ch = character.code;
 
             let color = match character.kind {
-                Kind::Handle => 0xAEBD,         // sky blue
-                Kind::Arrow => 0xFEAF,          // yellow
-                Kind::Command => 0x9751,        // green
-                Kind::UnknownCommand => 0xFCB0, // soft red
-                Kind::Flag => 0xD63E,           // lilac
-                Kind::Argument => 0xFFFF,       // white
-                Kind::Reply => 0xD6F9,          // dimmer white
-                Kind::Error => 0xFCB0,          // soft red
+                Kind::Handle => 0x96DA,
+                Kind::Arrow => 0xFE8C,
+                Kind::Command => 0x874E,
+                Kind::UnknownCommand => 0xFCEE,
+                Kind::Flag => 0xD61A,
+                Kind::Argument => 0xFFBA,
+                Kind::Reply => 0xDEB8,
+                Kind::Error => 0xFCB0,
                 Kind::NoColor => 65525,
-                Kind::Empty => continue, // nothing here
+                Kind::Empty => continue,
             };
 
             self.draw_letter(
