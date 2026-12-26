@@ -26,7 +26,6 @@ All chcked boxes are only done in core
 - [x] `temp`: reads the chip's tempature
 - [x] `help`: shows the command list or information for a command
 - [x] `credits`: shows project credits
-- [x] `banner`: toggles the banners visibility state
 
 
 **Banner:**

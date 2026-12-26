@@ -17,7 +17,6 @@ fn help_text(topic: help::Topic) -> &'static str {
         help::Topic::Theme => &help::THEME_HELP,
         help::Topic::Temp => &help::TEMP_HELP,
         help::Topic::Credits => &help::CREDITS_HELP,
-        help::Topic::Banner => &help::BANNER_HELP,
     };
 
     for &(name, text) in list {
@@ -51,6 +50,7 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer) {
         // credits
         Ok(Command::ShowCredits) => grid.reply(credits::CREDITS_GENERIC),
 
+        //
         Ok(_) => grid.reply("not ready yet"),
         Err(_) => grid.reply("unknown command"),
     }

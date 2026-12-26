@@ -15,8 +15,6 @@ pub enum Topic {
     Temp,
     /// Documentation for the "theme" command
     Theme,
-    /// Documentation for the "banner" command
-    Banner,
     /// Documentation for the "credits" command
     Credits,
 }
@@ -35,7 +33,6 @@ pub(super) fn parse(mut words: SplitWhitespace<'_>) -> Result<Command, Error> {
         Some("PIN") => Topic::Pin,
         Some("TEMP") => Topic::Temp,
         Some("THEME") => Topic::Theme,
-        Some("BANNER") => Topic::Banner,
         Some("CREDITS") => Topic::Credits,
         Some(_) => return Err(Error::Help(HelpError::InvalidCommand)),
         None => return Ok(Command::ShowHelp(None)),

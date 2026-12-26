@@ -144,13 +144,6 @@ fn parse_credit() {
     assert_eq!(Command::parse("credits"), Ok(Command::ShowCredits));
 }
 
-// --------- banner --------- //
-
-#[test]
-fn parse_banner() {
-    assert_eq!(Command::parse("banner"), Ok(Command::ToggleBanner));
-}
-
 // --------- generic errors --------- //
 
 #[test]

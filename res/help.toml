@@ -7,7 +7,6 @@ Available commands:
   pin       Sets a GPIO pin HIGH or LOW
   theme     Changes the scene theme
   temp      Displays the chip's temperature
-  banner    Toggles the banner
   credits   Shows project credits
 
 Use `help <command>` or `<command> --help` for
@@ -16,7 +15,7 @@ Use `help --flags` to list all available flags.
 """
 
 [help]
-    help = """
+  help = """
 Usage: help [<command>] [flags]
 Shows all commands, or details on one command.
 
@@ -29,14 +28,14 @@ Examples:
   help --flags
 """
 
-    flags = """
+  flags = """
 Available flags:
   -h, --help        Shows help for this command
   -f, --flags       Lists all available flags
 """
 
 [pin]
-    help = """
+  help = """
 Usage: pin GP<pin> <state> [flags]
 Sets the output state of a specific GPIO pin.
 
@@ -50,14 +49,14 @@ Examples:
   pin --help
 """
 
-    flags = """
+  flags = """
 Available flags:
   -h, --help        Shows help for this command
   -f, --flags       Lists all available flags
 """
 
 [theme]
-    help = """
+  help = """
 Usage: theme <theme> [flags]
 Changes the theme of the banner and terminal.
 
@@ -69,14 +68,14 @@ Examples:
   theme -o
 """
 
-    flags = """
+  flags = """
 Available flags:
   -h, --help        Shows help for this command
   -o, --options     Lists the theme options
   -f, --flags       Lists all available flags
 """
 
-    options.banner_on = """
+  options = """
 Available theme options:
   NIGHT     The default, near-black and blue
   DAWN      First light, with soft gray tones
@@ -88,14 +87,8 @@ Available theme options:
   DYNAMIC   Tracks time, weather, and moon phase
 """
 
-    options.banner_off = """
-Available theme options:
-  DARK      Basic dark mode.
-  LIGHT     Basic light mode.
-"""
-
 [temp]
-    help = """
+  help = """
 Usage: temp [flags]
 Reads the temperature of the chip.
 
@@ -106,14 +99,14 @@ Examples:
   temp --help
 """
 
-    flags = """
+  flags = """
 Available flags:
   -h, --help        Shows help for this command
   -f, --flags       Lists all available flags
 """
 
 [credits]
-    help = """
+  help = """
 Usage: credits [flags]
 Shows the credits of this OS.
 
@@ -124,28 +117,9 @@ Examples:
   credits -s
 """
 
-    flags = """
+  flags = """
 Available flags:
   -h, --help        Shows help for this command
   -f, --flags       Lists all available flags
   -s, --screenshot  Shows a screenshot-ready page
-"""
-
-[banner]
-    help = """
-Usage: banner [flags]
-Toggles the banner and asks which theme to use.
-
-Args:
-  [flags] - Options to modify the output
-Examples:
-  banner
-  banner --skip
-"""
-
-    flags = """
-Available flags:
-  -h, --help        Shows help for this command
-  -f, --flags       Lists all available flags
-  -s, --skip        Skips to your last used theme
 """

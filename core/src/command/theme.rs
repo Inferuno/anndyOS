@@ -23,15 +23,6 @@ pub enum Theme {
     Dynamic,
 }
 
-/// The theme options when the banner is hidden
-#[derive(Debug, PartialEq)]
-pub enum PlainTheme {
-    /// plain dark mode
-    Dark,
-    /// plain light mode
-    Light,
-}
-
 /// The specific errors that the `theme` command can have
 #[derive(PartialEq, Debug)]
 pub enum ThemeError {
