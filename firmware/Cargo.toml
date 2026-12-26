@@ -37,6 +37,7 @@
 
     anndyos-screen = { path = "../screen" }
     anndyos-text-engine = { path = "../text-engine" }
+    anndyos-core = { path = "../core" }
 
 [profile.release]
     debug = 2

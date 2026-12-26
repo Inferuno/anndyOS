@@ -22,6 +22,7 @@ dependencies = [
 name = "anndyos-firmware"
 version = "0.1.0"
 dependencies = [
+ "anndyos-core",
  "anndyos-screen",
  "anndyos-text-engine",
  "cortex-m-rt",

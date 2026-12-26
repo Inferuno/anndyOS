@@ -1,5 +1,6 @@
 #![no_std]
 #![no_main]
+
 use anndyos_screen::{
     canvas::{Campfire, Canvas, Light},
     palettes,
@@ -26,6 +27,7 @@ use mipidsi::{
 };
 use panic_probe as _;
 
+mod commands;
 mod usb;
 
 /// Waveshare's own settings for this screen
@@ -119,7 +121,7 @@ async fn main(_spawner: Spawner) {
             while let Ok(letter) = keys.try_receive() {
                 match letter {
                     127 => grid.remove_character(),
-                    13 => grid.new_prompt(),
+                    13 => commands::run(&mut grid),
                     (32..=126) => grid.add_character(letter),
                     _ => {}
                 }
