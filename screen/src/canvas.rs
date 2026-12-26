@@ -12,7 +12,10 @@ use crate::{
     palettes,
     placements::{CAMPFIRE_WITHOUT_FLAME, FIELD, FLAME, GROUND, HOUSE, LAKE, SKY, TREE},
 };
-use anndyos_text_engine::formatter::{Character, Kind};
+use anndyos_text_engine::{
+    formatter::{Character, Kind},
+    grid::HEADER,
+};
 
 const FLAMES: [&[[u8; 16]; 16]; 4] = [
     &ASSET_FLAME_FLAME01,
@@ -119,6 +122,13 @@ impl Canvas {
 
         for (y, line) in lines.iter().enumerate() {
             self.draw_line(line, [7, (y * 13 + 67) as i16]);
+        }
+    }
+
+    /// Draws the cursor
+    pub fn draw_cursor(&mut self, line: usize, letter: usize) {
+        for y in 0..10 {
+            self.pixels[67 + line * 13 + y][7 + (letter + HEADER.len()) * 6] = 0xFE8C;
         }
     }
 

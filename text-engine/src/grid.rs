@@ -93,6 +93,11 @@ impl Grid {
         Command::parse(text)
     }
 
+    /// Reads the locations needed for the cursor
+    pub fn read_cursor(&self) -> (usize, usize) {
+        (self.used_lines, self.input_length)
+    }
+
     fn new_line(&mut self) {
         if self.used_lines == 12 {
             for line in 0..12 {

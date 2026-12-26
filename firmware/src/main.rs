@@ -120,7 +120,7 @@ async fn main(_spawner: Spawner) {
     let keys = usb::Keys::new();
 
     let mut thermometer = Thermometer::new(pico.ADC, pico.ADC_TEMP_SENSOR);
-    let mut theme: Theme = Theme::Night;
+    let mut theme: Theme = Theme::Sunrise;
 
     let draw = async {
         loop {
@@ -158,6 +158,13 @@ async fn main(_spawner: Spawner) {
             );
 
             canvas.draw_text(grid.read_lines());
+
+            // Every other 10 frames
+            if frame / 6 % 2 == 0 {
+                let (line, letter) = grid.read_cursor();
+
+                canvas.draw_cursor(line, letter);
+            }
 
             for (y, row) in canvas.pixels().iter().enumerate() {
                 let colors = row
