@@ -129,6 +129,12 @@ async fn main(_spawner: Spawner) {
                     127 => grid.remove_character(),
                     13 => commands::run(&mut grid, &mut thermometer, &mut theme),
                     (32..=126) => grid.add_character(letter),
+                    2 => embassy_rp::rom_data::reset_to_usb_boot(0, 0),
+                    3 => grid.new_prompt(),
+                    12 => {
+                        grid = Grid::new();
+                        grid.new_prompt();
+                    }
                     _ => {}
                 }
             }

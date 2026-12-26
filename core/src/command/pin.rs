@@ -3,12 +3,13 @@
 use crate::{command::Command, error::Error};
 use core::str::SplitWhitespace;
 
+// GP8 - 13 + 15: screen
 // GP23: power
 // GP24: data transfer
 // GP25: chip select
 // GP29: clock
-const VALID_PINS: [u8; 26] = [
-    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 27, 28,
+const VALID_PINS: [u8; 19] = [
+    0, 1, 2, 3, 4, 5, 6, 7, 14, 16, 17, 18, 19, 20, 21, 22, 26, 27, 28,
 ];
 
 /// The possible states for a pin to be at

@@ -1,7 +1,10 @@
 //! Run what's typed, and replies to it
 
 use anndyos_core::{
-    command::{Command, credits, help, theme::Theme},
+    command::{
+        Command, credits, help,
+        theme::{self, Theme},
+    },
     error::Error,
 };
 use anndyos_text_engine::grid::Grid;
@@ -33,7 +36,7 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         // help
         Ok(Command::ShowHelp(None)) => grid.reply(help::HELP_GENERIC),
         Err(Error::Help(help::HelpError::InvalidCommand)) => {
-            grid.reply("Unknown command, try something like `help PIN")
+            grid.reply("Unknown command, try `help PIN`")
         }
         Ok(Command::ShowHelp(Some(topic))) => grid.reply(help_text(topic)),
 
@@ -52,7 +55,11 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
 
         // theme
         Ok(Command::SetTheme(new_theme)) => *theme = new_theme,
+        Err(Error::Theme(theme::ThemeError::InvalidTheme)) => {
+            grid.reply("Invalid theme, try `theme NIGHT`")
+        }
 
+        // pin
         //
         Ok(_) => grid.reply("not ready yet"),
         Err(_) => grid.reply("unknown command"),
