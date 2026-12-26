@@ -36,6 +36,7 @@ dependencies = [
  "embassy-usb",
  "embedded-graphics-core",
  "embedded-hal-bus",
+ "heapless 0.9.4",
  "mipidsi",
  "panic-probe",
 ]

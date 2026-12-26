@@ -38,6 +38,7 @@
     anndyos-screen = { path = "../screen" }
     anndyos-text-engine = { path = "../text-engine" }
     anndyos-core = { path = "../core" }
+    heapless = "0.9"
 
 [profile.release]
     debug = 2

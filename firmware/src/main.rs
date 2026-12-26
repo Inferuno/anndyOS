@@ -26,8 +26,10 @@ use mipidsi::{
     options::{ColorInversion, Orientation, Rotation},
 };
 use panic_probe as _;
+use thermometer::Thermometer;
 
 mod commands;
+mod thermometer;
 mod usb;
 
 /// Waveshare's own settings for this screen
@@ -116,12 +118,14 @@ async fn main(_spawner: Spawner) {
 
     let keys = usb::Keys::new();
 
+    let mut thermometer = Thermometer::new(pico.ADC, pico.ADC_TEMP_SENSOR);
+
     let draw = async {
         loop {
             while let Ok(letter) = keys.try_receive() {
                 match letter {
                     127 => grid.remove_character(),
-                    13 => commands::run(&mut grid),
+                    13 => commands::run(&mut grid, &mut thermometer),
                     (32..=126) => grid.add_character(letter),
                     _ => {}
                 }

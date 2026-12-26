@@ -5,8 +5,12 @@ use anndyos_core::{
     error::Error,
 };
 use anndyos_text_engine::grid::Grid;
+use core::fmt::Write;
+use heapless::String;
 
-pub fn help_text(topic: help::Topic) -> &'static str {
+use crate::thermometer::Thermometer;
+
+fn help_text(topic: help::Topic) -> &'static str {
     let list: &[(&str, &'static str)] = match topic {
         help::Topic::Help => &help::HELP_HELP,
         help::Topic::Pin => &help::PIN_HELP,
@@ -25,7 +29,7 @@ pub fn help_text(topic: help::Topic) -> &'static str {
     "this command doesn't have any help yet"
 }
 
-pub fn run(grid: &mut Grid) {
+pub fn run(grid: &mut Grid, thermometer: &mut Thermometer) {
     match grid.parse_input() {
         // help
         Ok(Command::ShowHelp(None)) => grid.reply(help::HELP_GENERIC),
@@ -34,6 +38,15 @@ pub fn run(grid: &mut Grid) {
         }
         Ok(Command::ShowHelp(Some(topic))) => grid.reply(help_text(topic)),
 
+        // temp
+        Ok(Command::ReadTemp) => {
+            let degrees = thermometer.read();
+
+            let mut text: String<32> = String::new();
+            write!(text, "chip temp: {degrees:.1} F").expect("the text is too long");
+
+            grid.reply(&text);
+        }
         Ok(_) => grid.reply("not ready yet"),
         Err(_) => grid.reply("unknown command"),
     }
