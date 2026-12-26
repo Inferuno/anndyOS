@@ -18,6 +18,9 @@
         "executor-thread",
     ] }
     embassy-time = "0.5"
+    embassy-futures = "0.1"
+    embassy-usb = "0.6"
+    embassy-sync = "0.8"
 
     # starting up
     cortex-m-rt = "0.7"

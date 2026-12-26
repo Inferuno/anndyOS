@@ -1,6 +1,5 @@
 #![no_std]
 #![no_main]
-
 use anndyos_screen::{
     canvas::{Campfire, Canvas, Light},
     palettes,
@@ -9,6 +8,7 @@ use anndyos_text_engine::grid::Grid;
 
 use defmt_rtt as _;
 use embassy_executor::Spawner;
+use embassy_futures::{join::join, yield_now};
 use embassy_rp::gpio::{Level, Output};
 use embassy_rp::spi::{Config, Spi};
 use embassy_time::Delay;
@@ -25,6 +25,8 @@ use mipidsi::{
     options::{ColorInversion, Orientation, Rotation},
 };
 use panic_probe as _;
+
+mod usb;
 
 /// Waveshare's own settings for this screen
 const SCREEN_SETTINGS: [(u8, &[u8]); 12] = [
@@ -109,36 +111,43 @@ async fn main(_spawner: Spawner) {
     let mut grid = Grid::new();
 
     grid.new_prompt();
-    for code in b"temp" {
-        grid.add_character(*code);
-    }
 
-    grid.reply("chip temp: 24.3 C");
+    let keys = usb::Keys::new();
 
-    grid.new_prompt();
+    let draw = async {
+        loop {
+            while let Ok(letter) = keys.try_receive() {
+                if (32..=126).contains(&letter) {
+                    grid.add_character(letter);
+                }
+            }
 
-    loop {
-        canvas.draw(
-            &palettes::SUNRISE,
-            [40, 28],
-            Light::Sun,
-            (frame / 3) as i16,
-            Campfire::Lit(frame / 4),
-            frame / 8,
-        );
+            canvas.draw(
+                &palettes::SUNRISE,
+                [40, 28],
+                Light::Sun,
+                (frame / 3) as i16,
+                Campfire::Lit(frame / 4),
+                frame / 8,
+            );
 
-        canvas.draw_text(grid.read_lines());
+            canvas.draw_text(grid.read_lines());
 
-        let colors = canvas
-            .pixels()
-            .iter()
-            .flatten()
-            .map(|&color| Rgb565::from(RawU16::new(warm(color))));
+            for (y, row) in canvas.pixels().iter().enumerate() {
+                let colors = row
+                    .iter()
+                    .map(|&color| Rgb565::from(RawU16::new(warm(color))));
 
-        display
-            .set_pixels(0, 0, 319, 239, colors)
-            .expect("couldn't draw");
+                display
+                    .set_pixels(0, y as u16, 319, y as u16, colors)
+                    .expect("couldn't draw");
 
-        frame += 1;
-    }
+                yield_now().await;
+            }
+
+            frame += 1;
+        }
+    };
+
+    join(usb::read_keys(pico.USB, &keys), draw).await;
 }
