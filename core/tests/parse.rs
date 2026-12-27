@@ -16,16 +16,16 @@ use anndyos_core::error::Error::UnknownCommand;
 #[test]
 fn parse_pin_high() {
     assert_eq!(
-        Command::parse("pin GP13 HIGH"),
-        Ok(Command::SetPin(13, State::High))
+        Command::parse("pin GP14 HIGH"),
+        Ok(Command::SetPin(14, State::High))
     );
 }
 
 #[test]
 fn parse_pin_low() {
     assert_eq!(
-        Command::parse("pin GP13 LOW"),
-        Ok(Command::SetPin(13, State::Low))
+        Command::parse("pin GP14 LOW"),
+        Ok(Command::SetPin(14, State::Low))
     );
 }
 
@@ -56,7 +56,7 @@ fn decimals_are_an_error() {
 #[test]
 fn medium_is_an_unknown_state() {
     assert_eq!(
-        Command::parse("pin GP10 MEDIUM"),
+        Command::parse("pin GP14 MEDIUM"),
         Err(Error::Pin(PinError::UnknownState))
     );
 }
@@ -153,7 +153,7 @@ fn unknown_command() {
 
 #[test]
 fn missing_arguments() {
-    assert_eq!(Command::parse("pin GP13"), Err(MissingArgument));
+    assert_eq!(Command::parse("pin GP14"), Err(MissingArgument));
     assert_eq!(Command::parse("theme"), Err(MissingArgument));
 }
 

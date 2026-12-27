@@ -74,6 +74,7 @@ impl Canvas {
         drift: i16,
         campfire_state: Campfire,
         lake_state: usize,
+        window_color: Option<u16>,
     ) {
         self.draw_asset(&ASSET_SKY, palette, &SKY);
 
@@ -105,7 +106,14 @@ impl Canvas {
         self.draw_asset(&ASSET_FIELD, palette, &FIELD);
         self.draw_asset(LAKES[lake_state % LAKES.len()], palette, &LAKE);
         self.draw_asset(&ASSET_TREE, palette, &TREE);
-        self.draw_asset(&ASSET_HOUSE, palette, &HOUSE);
+
+        let mut house_palette = *palette;
+        if let Some(color) = window_color {
+            house_palette[22] = color;
+        }
+
+        self.draw_asset(&ASSET_HOUSE, &house_palette, &HOUSE);
+
         self.draw_campfire(campfire_state, palette);
 
         self.draw_curtain(palette);

@@ -139,13 +139,49 @@ async fn main(_spawner: Spawner) {
                 }
             }
 
-            let (palette, spot, light) = match theme {
-                Theme::Sunrise => (&palettes::SUNRISE, [40, 28], Light::Sun),
-                Theme::Day | Theme::Dynamic => (&palettes::DAY, [130, 16], Light::Sun),
-                Theme::Sunset => (&palettes::SUNSET, [286, 28], Light::Sun),
-                Theme::Dusk => (&palettes::DUSK, [40, 28], Light::Moon),
-                Theme::Night => (&palettes::NIGHT, [130, 16], Light::Moon),
-                Theme::Dawn => (&palettes::DAWN, [286, 28], Light::Moon),
+            let (palette, spot, light, campfire_state, window_color) = match theme {
+                Theme::Sunrise => (
+                    &palettes::SUNRISE,
+                    [40, 28],
+                    Light::Sun,
+                    Campfire::Hidden,
+                    None,
+                ),
+                Theme::Day | Theme::Dynamic => (
+                    &palettes::DAY,
+                    [130, 16],
+                    Light::Sun,
+                    Campfire::Hidden,
+                    None,
+                ),
+                Theme::Sunset => (
+                    &palettes::SUNSET,
+                    [286, 28],
+                    Light::Sun,
+                    Campfire::Unlit,
+                    None,
+                ),
+                Theme::Dusk => (
+                    &palettes::DUSK,
+                    [40, 28],
+                    Light::Moon,
+                    Campfire::Lit(frame / 4),
+                    Some(0xECC9),
+                ),
+                Theme::Night => (
+                    &palettes::NIGHT,
+                    [130, 16],
+                    Light::Moon,
+                    Campfire::Lit(frame / 4),
+                    Some(0xF58A),
+                ),
+                Theme::Dawn => (
+                    &palettes::DAWN,
+                    [286, 28],
+                    Light::Moon,
+                    Campfire::Lit(frame / 4),
+                    Some(0xF671),
+                ),
             };
 
             canvas.draw(
@@ -153,8 +189,9 @@ async fn main(_spawner: Spawner) {
                 spot,
                 light,
                 (frame / 3) as i16,
-                Campfire::Lit(frame / 4),
+                campfire_state,
                 frame / 8,
+                window_color,
             );
 
             canvas.draw_text(grid.read_lines());
