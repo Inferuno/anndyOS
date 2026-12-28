@@ -16,7 +16,7 @@ pub enum Command {
     /// Directs the Pico to read the chip's temperature
     ReadTemp,
     /// Directs the Pico to set the theme to a [`theme`]
-    SetTheme(theme::Theme),
+    SetTheme(theme::Theme, theme::ThemeFlags),
     /// Directs the Pico to show a list of commands or information about a specific command
     ShowHelp(Option<help::Topic>),
     /// Directs the Pico to show the project credits

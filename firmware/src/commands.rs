@@ -62,7 +62,13 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         }
 
         // theme
-        Ok(Command::SetTheme(new_theme)) => *theme = new_theme,
+        Ok(Command::SetTheme(new_theme, flags)) => {
+            if flags.options {
+                grid.reply(help_text(help::Topic::Theme, "options"));
+            } else {
+                *theme = new_theme;
+            }
+        }
         Err(Error::Theme(theme::ThemeError::InvalidTheme)) => {
             grid.reply("Invalid theme, try `theme NIGHT`")
         }

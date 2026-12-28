@@ -30,8 +30,29 @@ pub enum ThemeError {
     InvalidTheme,
 }
 
+/// The flags that the theme command has
+#[derive(Debug, PartialEq)]
+pub struct ThemeFlags {
+    /// The flag that shows all theme options
+    pub options: bool,
+}
+
 // theme <theme>
 pub(super) fn parse(mut words: SplitWhitespace<'_>) -> Result<Command, Error> {
+    let mut flags = ThemeFlags { options: false };
+
+    for word in words.clone() {
+        match word {
+            "-o" | "--options" => {
+                flags.options = true;
+
+                return Ok(Command::SetTheme(Theme::Dynamic, flags));
+            }
+            word if word.starts_with('-') => return Err(Error::InvalidFlag),
+            _ => {}
+        }
+    }
+
     let theme = match words.next() {
         Some("NIGHT") => Theme::Night,
         Some("DAWN") => Theme::Dawn,
@@ -48,5 +69,5 @@ pub(super) fn parse(mut words: SplitWhitespace<'_>) -> Result<Command, Error> {
         return Err(Error::TooManyArguments);
     }
 
-    Ok(Command::SetTheme(theme))
+    Ok(Command::SetTheme(theme, flags))
 }
