@@ -9,9 +9,7 @@ A cozy terminal operating system built for a Raspberry Pi Pico 2 W
 ## Why?
 I wanted to have an isolated device I can completely control,
 which lets me create a unique feature of my own:
-a dynamic banner that uses your real time, weather, and moon phase!
-
-<sub>time and weather use your connected Wi-Fi</sub>
+a dynamic banner that changes it colors as time passes!
 
 ## Specs
 - Runs on the Raspberry Pi Pico 2 W.
@@ -35,9 +33,8 @@ All chcked boxes are only done in core
 - [ ] Campfire, lights out late, fireflies, etc
 
 **Terminal:**
-- [ ] Flags (`--help`, `--flags`, `--options`, `--screenshot`, `--skip`)
+- [x] Flags (`--help`, `--flags`, `--options`, `--screenshot`)
 - [x] Help text taken from help.toml
-- [ ] Follow up questions
 
 **Hardware:**
 - [x] Running on the Pico 2 W with the 320x240 screen

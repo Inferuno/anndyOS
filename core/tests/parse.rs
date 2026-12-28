@@ -1,11 +1,13 @@
 //! Integration tests for `Command::parse()`
 
 use anndyos_core::command::Command;
+use anndyos_core::command::credits::CreditsFlags;
 use anndyos_core::command::help;
 use anndyos_core::command::pin::PinError;
 use anndyos_core::command::pin::State;
 use anndyos_core::command::theme::Theme::{Dawn, Day, Dusk, Dynamic, Night, Sunrise, Sunset};
 use anndyos_core::command::theme::ThemeError;
+use anndyos_core::command::theme::ThemeFlags;
 use anndyos_core::error::Error;
 use anndyos_core::error::Error::MissingArgument;
 use anndyos_core::error::Error::TooManyArguments;
@@ -80,21 +82,33 @@ fn parse_temp() {
 
 #[test]
 fn theme_directs_correctly() {
-    assert_eq!(Command::parse("theme NIGHT"), Ok(Command::SetTheme(Night)));
-    assert_eq!(Command::parse("theme DAWN"), Ok(Command::SetTheme(Dawn)));
+    assert_eq!(
+        Command::parse("theme NIGHT"),
+        Ok(Command::SetTheme(Night, ThemeFlags { options: false }))
+    );
+    assert_eq!(
+        Command::parse("theme DAWN"),
+        Ok(Command::SetTheme(Dawn, ThemeFlags { options: false }))
+    );
     assert_eq!(
         Command::parse("theme SUNRISE"),
-        Ok(Command::SetTheme(Sunrise))
+        Ok(Command::SetTheme(Sunrise, ThemeFlags { options: false }))
     );
-    assert_eq!(Command::parse("theme DAY"), Ok(Command::SetTheme(Day)));
+    assert_eq!(
+        Command::parse("theme DAY"),
+        Ok(Command::SetTheme(Day, ThemeFlags { options: false }))
+    );
     assert_eq!(
         Command::parse("theme SUNSET"),
-        Ok(Command::SetTheme(Sunset))
+        Ok(Command::SetTheme(Sunset, ThemeFlags { options: false }))
     );
-    assert_eq!(Command::parse("theme DUSK"), Ok(Command::SetTheme(Dusk)));
+    assert_eq!(
+        Command::parse("theme DUSK"),
+        Ok(Command::SetTheme(Dusk, ThemeFlags { options: false }))
+    );
     assert_eq!(
         Command::parse("theme DYNAMIC"),
-        Ok(Command::SetTheme(Dynamic))
+        Ok(Command::SetTheme(Dynamic, ThemeFlags { options: false }))
     );
 }
 
@@ -141,7 +155,10 @@ fn topic_is_case_sensitive() {
 
 #[test]
 fn parse_credit() {
-    assert_eq!(Command::parse("credits"), Ok(Command::ShowCredits));
+    assert_eq!(
+        Command::parse("credits"),
+        Ok(Command::ShowCredits(CreditsFlags { screenshot: false }))
+    );
 }
 
 // --------- generic errors --------- //
