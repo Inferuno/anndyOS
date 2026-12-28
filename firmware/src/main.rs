@@ -139,7 +139,19 @@ async fn main(_spawner: Spawner) {
                 }
             }
 
-            let (palette, spot, light, campfire_state, window_color) = match theme {
+            let shown = match theme {
+                Theme::Dynamic => match frame / 1200 % 6 {
+                    0 => Theme::Sunrise,
+                    1 => Theme::Day,
+                    2 => Theme::Sunset,
+                    3 => Theme::Dusk,
+                    4 => Theme::Night,
+                    _ => Theme::Dawn,
+                },
+                other => other,
+            };
+
+            let (palette, spot, light, campfire_state, window_color) = match shown {
                 Theme::Sunrise => (
                     &palettes::SUNRISE,
                     [40, 28],

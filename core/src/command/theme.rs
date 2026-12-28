@@ -4,7 +4,7 @@ use crate::{command::Command, error::Error};
 use core::str::SplitWhitespace;
 
 /// The theme options for when the banner is shown
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Clone, Copy)]
 pub enum Theme {
     /// The default theme. The dead of the night, near-black colors with blue undertones fading towards [`Dawn`](Theme::Dawn)
     Night,

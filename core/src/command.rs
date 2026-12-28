@@ -1,6 +1,6 @@
 //! The directions the core gives the Pico, and the [`function`](Command::parse) that turns an input into a direction.
 use crate::command::help::Topic;
-use crate::error::Error::{MissingArgument, UnknownCommand};
+use crate::error::Error::{EmptyInput, MissingArgument, UnknownCommand};
 
 pub mod credits;
 pub mod help;
@@ -32,7 +32,7 @@ fn topic(name: Option<&str>) -> Result<Topic, crate::error::Error> {
         Some("temp") => Ok(Topic::Temp),
         Some("theme") => Ok(Topic::Theme),
         Some("credits") => Ok(Topic::Credits),
-        None => return Err(MissingArgument),
+        None => return Err(EmptyInput),
         _ => return Err(UnknownCommand),
     }
 }

@@ -4,7 +4,7 @@ use anndyos_core::{
     command::{
         Command,
         credits::{CREDITS_GENERIC, CREDITS_SCREENSHOT},
-        help,
+        help, pin,
         theme::{self, Theme},
     },
     error::Error,
@@ -74,13 +74,25 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         }
 
         // pin
+        Err(Error::Pin(pin::PinError::InvalidPin)) => {
+            grid.reply("Pin cannot be used, try `pin GP14 HIGH`")
+        }
+        Err(Error::Pin(pin::PinError::UnknownState)) => {
+            grid.reply("A pin is HIGH or LOW, try `pin GP14 HIGH`")
+        }
 
         // flags flag
         Ok(Command::ShowFlags(topic)) => grid.reply(help_text(topic, "flags")),
 
-        //
-        Ok(_) => grid.reply("not ready yet"),
-        Err(_) => grid.reply("unknown command"),
+        // generic errors
+        Err(Error::UnknownCommand) => grid.reply("Unknown command, try `help`"),
+        Err(Error::MissingArgument) => grid.reply("Something's missing, try adding `-h`"),
+        Err(Error::TooManyArguments) => grid.reply("That's to much, try adding `-h`"),
+        Err(Error::InvalidFlag) => grid.reply("Unknown flag, try adding -f"),
+        Err(Error::EmptyInput) => grid.new_prompt(),
+
+        // Misc
+        Ok(_) => grid.reply("how did you get here"),
     }
 
     grid.new_prompt();

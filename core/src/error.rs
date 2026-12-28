@@ -23,4 +23,6 @@ pub enum Error {
     TooManyArguments,
     /// a flag that does not exist or is invalid
     InvalidFlag,
+    /// when there is no input
+    EmptyInput,
 }
