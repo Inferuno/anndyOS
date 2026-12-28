@@ -122,12 +122,34 @@ async fn main(_spawner: Spawner) {
     let mut thermometer = Thermometer::new(pico.ADC, pico.ADC_TEMP_SENSOR);
     let mut theme: Theme = Theme::Sunrise;
 
+    let mut pins = [
+        (0, Output::new(pico.PIN_0, Level::Low)),
+        (1, Output::new(pico.PIN_1, Level::Low)),
+        (2, Output::new(pico.PIN_2, Level::Low)),
+        (3, Output::new(pico.PIN_3, Level::Low)),
+        (4, Output::new(pico.PIN_4, Level::Low)),
+        (5, Output::new(pico.PIN_5, Level::Low)),
+        (6, Output::new(pico.PIN_6, Level::Low)),
+        (7, Output::new(pico.PIN_7, Level::Low)),
+        (14, Output::new(pico.PIN_14, Level::Low)),
+        (16, Output::new(pico.PIN_16, Level::Low)),
+        (17, Output::new(pico.PIN_17, Level::Low)),
+        (18, Output::new(pico.PIN_18, Level::Low)),
+        (19, Output::new(pico.PIN_19, Level::Low)),
+        (20, Output::new(pico.PIN_20, Level::Low)),
+        (21, Output::new(pico.PIN_21, Level::Low)),
+        (22, Output::new(pico.PIN_22, Level::Low)),
+        (26, Output::new(pico.PIN_26, Level::Low)),
+        (27, Output::new(pico.PIN_27, Level::Low)),
+        (28, Output::new(pico.PIN_28, Level::Low)),
+    ];
+
     let draw = async {
         loop {
             while let Ok(letter) = keys.try_receive() {
                 match letter {
                     127 => grid.remove_character(),
-                    13 => commands::run(&mut grid, &mut thermometer, &mut theme),
+                    13 => commands::run(&mut grid, &mut thermometer, &mut theme, &mut pins),
                     (32..=126) => grid.add_character(letter),
                     2 => embassy_rp::rom_data::reset_to_usb_boot(0, 0),
                     3 => grid.new_prompt(),

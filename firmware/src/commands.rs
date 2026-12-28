@@ -4,13 +4,15 @@ use anndyos_core::{
     command::{
         Command,
         credits::{CREDITS_GENERIC, CREDITS_SCREENSHOT},
-        help, pin,
+        help,
+        pin::{self, State},
         theme::{self, Theme},
     },
     error::Error,
 };
 use anndyos_text_engine::grid::Grid;
 use core::fmt::Write;
+use embassy_rp::gpio::Output;
 use heapless::String;
 
 use crate::thermometer::Thermometer;
@@ -33,7 +35,12 @@ fn help_text(topic: help::Topic, kind: &str) -> &'static str {
     "this command doesn't have any help yet"
 }
 
-pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
+pub fn run(
+    grid: &mut Grid,
+    thermometer: &mut Thermometer,
+    theme: &mut Theme,
+    pins: &mut [(u8, Output)],
+) {
     match grid.parse_input() {
         // help
         Ok(Command::ShowHelp(None)) => grid.reply(help::HELP_GENERIC),
@@ -74,6 +81,16 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         }
 
         // pin
+        Ok(Command::SetPin(pin, state)) => {
+            for (number, output) in pins {
+                if *number == pin {
+                    match state {
+                        State::High => output.set_high(),
+                        State::Low => output.set_low(),
+                    }
+                }
+            }
+        }
         Err(Error::Pin(pin::PinError::InvalidPin)) => {
             grid.reply("Pin cannot be used, try `pin GP14 HIGH`")
         }
@@ -87,8 +104,8 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         // generic errors
         Err(Error::UnknownCommand) => grid.reply("Unknown command, try `help`"),
         Err(Error::MissingArgument) => grid.reply("Something's missing, try adding `-h`"),
-        Err(Error::TooManyArguments) => grid.reply("That's to much, try adding `-h`"),
-        Err(Error::InvalidFlag) => grid.reply("Unknown flag, try adding -f"),
+        Err(Error::TooManyArguments) => grid.reply("That's too much, try adding `-h`"),
+        Err(Error::InvalidFlag) => grid.reply("Unknown flag, try adding `-f`"),
         Err(Error::EmptyInput) => grid.new_prompt(),
 
         // Misc
