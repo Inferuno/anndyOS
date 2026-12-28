@@ -107,9 +107,6 @@ pub fn run(
         Err(Error::TooManyArguments) => grid.reply("That's too much, try adding `-h`"),
         Err(Error::InvalidFlag) => grid.reply("Unknown flag, try adding `-f`"),
         Err(Error::EmptyInput) => grid.new_prompt(),
-
-        // Misc
-        Ok(_) => grid.reply("how did you get here"),
     }
 
     grid.new_prompt();

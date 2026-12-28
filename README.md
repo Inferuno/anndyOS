@@ -29,8 +29,8 @@ All chcked boxes are only done in core
 **Banner:**
 - [x] Art assets
 - [x] Palettes based off of time of day
-- [ ] Dynamic follows time and sets the colors
-- [ ] Campfire, lights out late, fireflies, etc
+- [x] Dynamic follows time and sets the colors
+- [x] Campfire, lights out late, fireflies, etc
 
 **Terminal:**
 - [x] Flags (`--help`, `--flags`, `--options`, `--screenshot`)
