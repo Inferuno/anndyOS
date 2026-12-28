@@ -30,23 +30,18 @@ All chcked boxes are only done in core
 
 **Banner:**
 - [x] Art assets
-- [ ] Palettes based off of time of day
-- [ ] Dynamic follows the real time and sets the colors
-- [ ] Weather effects from the live forecast
-- [ ] The moon phase
+- [x] Palettes based off of time of day
+- [ ] Dynamic follows time and sets the colors
 - [ ] Campfire, lights out late, fireflies, etc
 
 **Terminal:**
 - [ ] Flags (`--help`, `--flags`, `--options`, `--screenshot`, `--skip`)
-- [ ] Help text taken from help.toml
+- [x] Help text taken from help.toml
 - [ ] Follow up questions
 
 **Hardware:**
-- [ ] Running on the Pico 2 W with the 320x240 screen
-- [ ] Typing over USB from a computer
-- [ ] Real time over Wi-Fi
-- [ ] Settings saved across restarts
-- [ ] Login and logout from a real password
+- [x] Running on the Pico 2 W with the 320x240 screen
+- [x] Typing over USB from a computer
 
 ## Philosophy
 I wanted complete control

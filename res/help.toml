@@ -84,7 +84,7 @@ Available theme options:
   SUNSET    Rich reds and deep oranges
   DUSK      The blue hour after sunset
 
-  DYNAMIC   Tracks time, weather, and moon phase
+  DYNAMIC   Changes based on time
 """
 
 [temp]

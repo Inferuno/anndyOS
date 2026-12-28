@@ -2,7 +2,9 @@
 
 use anndyos_core::{
     command::{
-        Command, credits, help,
+        Command,
+        credits::{CREDITS_GENERIC, CREDITS_SCREENSHOT},
+        help,
         theme::{self, Theme},
     },
     error::Error,
@@ -51,7 +53,13 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         }
 
         // credits
-        Ok(Command::ShowCredits) => grid.reply(credits::CREDITS_GENERIC),
+        Ok(Command::ShowCredits(flags)) => {
+            if flags.screenshot {
+                grid.reply(CREDITS_SCREENSHOT);
+            } else {
+                grid.reply(CREDITS_GENERIC);
+            }
+        }
 
         // theme
         Ok(Command::SetTheme(new_theme)) => *theme = new_theme,

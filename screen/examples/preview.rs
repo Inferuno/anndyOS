@@ -20,6 +20,7 @@ fn main() {
         650,
         Campfire::Unlit,
         3,
+        None,
     );
 
     let mut grid = Grid::new();

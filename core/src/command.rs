@@ -18,7 +18,7 @@ pub enum Command {
     /// Directs the Pico to show a list of commands or information about a specific command
     ShowHelp(Option<help::Topic>),
     /// Directs the Pico to show the project credits
-    ShowCredits,
+    ShowCredits(credits::CreditsFlags),
 }
 
 impl Command {

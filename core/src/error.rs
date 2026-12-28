@@ -21,4 +21,6 @@ pub enum Error {
     MissingArgument,
     /// there is too many arguments in the command
     TooManyArguments,
+    /// a flag that does not exist or is invalid
+    InvalidFlag,
 }
