@@ -15,7 +15,7 @@ use heapless::String;
 
 use crate::thermometer::Thermometer;
 
-fn help_text(topic: help::Topic) -> &'static str {
+fn help_text(topic: help::Topic, kind: &str) -> &'static str {
     let list: &[(&str, &'static str)] = match topic {
         help::Topic::Help => &help::HELP_HELP,
         help::Topic::Pin => &help::PIN_HELP,
@@ -25,7 +25,7 @@ fn help_text(topic: help::Topic) -> &'static str {
     };
 
     for &(name, text) in list {
-        if name == "help" {
+        if name == kind {
             return text;
         }
     }
@@ -40,7 +40,7 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         Err(Error::Help(help::HelpError::InvalidCommand)) => {
             grid.reply("Unknown command, try `help PIN`")
         }
-        Ok(Command::ShowHelp(Some(topic))) => grid.reply(help_text(topic)),
+        Ok(Command::ShowHelp(Some(topic))) => grid.reply(help_text(topic, "help")),
 
         // temp
         Ok(Command::ReadTemp) => {
@@ -68,6 +68,10 @@ pub fn run(grid: &mut Grid, thermometer: &mut Thermometer, theme: &mut Theme) {
         }
 
         // pin
+
+        // flags flag
+        Ok(Command::ShowFlags(topic)) => grid.reply(help_text(topic, "flags")),
+
         //
         Ok(_) => grid.reply("not ready yet"),
         Err(_) => grid.reply("unknown command"),
