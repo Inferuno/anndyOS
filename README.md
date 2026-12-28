@@ -4,12 +4,12 @@ A cozy terminal operating system built for a Raspberry Pi Pico 2 W
 ![The anndyOS screen going through a day](assets/banner_showcase.gif)
 *Banner scene by KIRI ([VGen](https://vgen.co/pixelartkiri))*
 
-**Status:** building the firmware
+**Status:** Finished v1.0
 
 ## Why?
 I wanted to have an isolated device I can completely control,
 which lets me create a unique feature of my own:
-a dynamic banner that changes it colors as time passes!
+a dynamic banner that changes its colors as time passes!
 
 ## Specs
 - Runs on the Raspberry Pi Pico 2 W.
@@ -21,16 +21,17 @@ All chcked boxes are only done in core
 
 **Commands:**
 - [x] `pin`: sets a GPIO pin's output state
-- [x] `temp`: reads the chip's tempature
+- [x] `temp`: reads the chip's temperature
 - [x] `help`: shows the command list or information for a command
 - [x] `credits`: shows project credits
+- [x] `theme`: changes the scenes theme
 
 
 **Banner:**
 - [x] Art assets
 - [x] Palettes based off of time of day
 - [x] Dynamic follows time and sets the colors
-- [x] Campfire, lights out late, fireflies, etc
+- [x] Campfire and cabin window change over time
 
 **Terminal:**
 - [x] Flags (`--help`, `--flags`, `--options`, `--screenshot`)
@@ -45,9 +46,9 @@ I wanted complete control
 and understanding over my own little computer.
 
 This project is an exploration and entrance
-into many things I've admired, most notabely:
+into many things I've admired, most notably:
 interacting with the hardware itself (operating system).
 
 The goal was never to have a full computer,
-no, it was to have a peice of my
+no, it was to have a piece of my
 imagination and goals come to exist.
